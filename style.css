@@ -11414,15 +11414,6 @@ input[type='search']::-webkit-search-decoration {
 
 /* ===== มือถือ: หน้าต้อนรับ ===== */
 @media (max-width: 734px) {
-  /* การ์ดฟีเจอร์: จัดกลาง */
-  .apl .ap-tile {
-    text-align: center;
-    align-items: center;
-  }
-  .apl .ap-tile i {
-    margin-left: auto;
-    margin-right: auto;
-  }
   /* กล่องห้องว่าง: ปุ่มโทรไว้ล่างสุด */
   .apl .ap-vbox {
     display: flex;
@@ -11505,5 +11496,15 @@ input[type='search']::-webkit-search-decoration {
     font-size: 11.5px;
     line-height: 1.7;
   }
+}
+
+/* การ์ดฟีเจอร์: จัดกลางทุกขนาดจอ */
+.apl .ap-tile {
+  text-align: center;
+  align-items: center;
+}
+.apl .ap-tile i {
+  margin-left: auto;
+  margin-right: auto;
 }
 
