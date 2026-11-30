@@ -1392,18 +1392,18 @@ html.rtq #app .pb i {
 
 /* แถบเลื่อน: พื้นโปร่งใส เห็นรูปพื้นหลัง · ตัวจับเรียวมน สีตามโหมด (สว่าง/มืด) */
 :root {
-  --osb: linear-gradient(180deg, #d81b45, #9e0f2c);
-  --osb-c: #b8123a;
-  --osb-h: linear-gradient(180deg, #ef2a56, #b0102f);
-  --osb-tr: rgba(255, 255, 255, 0.38);
-  --osb-ed: rgba(255, 255, 255, 0.9);
+  --osb: rgba(255, 255, 255, 0.86);
+  --osb-c: rgba(120, 108, 104, 0.55);
+  --osb-h: #fff;
+  --osb-tr: rgba(255, 255, 255, 0.22);
+  --osb-ed: rgba(60, 40, 40, 0.28);
 }
 html[data-theme='dark'] {
-  --osb: linear-gradient(180deg, #ff6f8c, #d81b45);
-  --osb-c: #ff5c7a;
-  --osb-h: linear-gradient(180deg, #ff8aa2, #ef2a56);
-  --osb-tr: rgba(255, 255, 255, 0.14);
-  --osb-ed: rgba(20, 16, 30, 0.9);
+  --osb: rgba(255, 255, 255, 0.5);
+  --osb-c: rgba(200, 192, 200, 0.4);
+  --osb-h: rgba(255, 255, 255, 0.78);
+  --osb-tr: rgba(255, 255, 255, 0.1);
+  --osb-ed: rgba(0, 0, 0, 0.35);
 }
 /* หน้าหลัก (คอม): ซ่อนแถบของเบราว์เซอร์ ใช้แถบลอยแทน (31_overlay_scrollbar.js) */
 html.osb {
@@ -1443,7 +1443,7 @@ html.osb::-webkit-scrollbar {
   border-radius: 999px;
   background: var(--osb);
   border: 1.5px solid var(--osb-ed);
-  box-shadow: 0 2px 10px rgba(158, 15, 44, 0.45);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
   transition: width 0.18s ease, right 0.18s ease;
   cursor: grab;
   will-change: transform;
