@@ -222,7 +222,10 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 กลุ่มผู้ใช้งาน เจ้าของ · ผู้ดูแล · ผู้เช่า|user groups: owner · admin · tenant
 กลุ่ม|groups
 การดำเนินการด่วน|Quick actions
-กลุ่มผู้ใช้งาน|user groups
+จัดการในระบบ|managed in the system
+ค่าไฟต่อหน่วย|Electricity per unit
+คำนวณอัตโนมัติ|calculated automatically
+กลุ่มผู้ใช้งาน|User groups
 บันทึกรูป QR|Save QR image
 จ่ายจากมือถือเครื่องนี้: บันทึกรูป QR แล้วเปิดแอปธนาคาร เลือกสแกนจากรูปในเครื่อง|Paying on this phone? Save the QR image, then open your banking app and scan it from your photos
 ✓ บันทึกรูป QR แล้ว|✓ QR image saved

@@ -1344,21 +1344,38 @@ input[type='search']::-webkit-search-decoration {
   margin-right: auto;
 }
 
-/* ตัวเลขสรุป: ชื่อกลุ่มผู้ใช้ไม่ตัดกลางคำ · มือถือเรียงบรรทัดละกลุ่ม */
-.apl .ap-rl {
-  display: block;
+/* ตัวเลขสรุป: หัวข้อ + บรรทัดรองตัวเล็ก */
+.apl .ap-st small {
+  font-weight: 600;
+  color: var(--ap-tx);
 }
-.apl .ap-rl span {
+.apl .ap-sub {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ap-mu);
+}
+.apl .ap-sub span {
   white-space: nowrap;
 }
+.apl .ap-sub span + span::before {
+  content: '·';
+  margin: 0 6px;
+  opacity: 0.6;
+}
 @media (max-width: 734px) {
-  .apl .ap-rl {
-    margin-top: 2px;
+  .apl .ap-st small {
+    font-size: 14px;
   }
-  .apl .ap-rl span {
+  .apl .ap-sub {
+    font-size: 12px;
+  }
+  .apl .ap-sub span {
     display: block;
   }
-  .apl .ap-rl i {
-    display: none;
+  .apl .ap-sub span + span::before {
+    content: none;
   }
 }
