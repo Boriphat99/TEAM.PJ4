@@ -1395,6 +1395,7 @@ const go = (p, nh) => {
     const from = P;
     if (!nh && U) hsTag();
     P = p;
+    document.documentElement.classList.remove('rtq');
     R();
     // บันทึกหน้าที่ไปถึงจริง (ถ้าเมนูนั้นไม่มีสิทธิ์ ระบบจะพาไปหน้าอื่นเอง)
     if (!nh && U && P != from) hsPush({ p: P });
@@ -4327,10 +4328,11 @@ function sbReset() {
   Object.assign(D, d, { users: [], log: [], inv: [], tk: [], news: [], contacts: [] });
   SBX.snap = {};
   SBX.uid = null;
-  if (SBX.ch && SBX.cl) {
-    SBX.cl.removeChannel(SBX.ch);
-  }
+  const ch = SBX.ch;
   SBX.ch = null;
+  clearTimeout(SBX.rtr);
+  if (ch && SBX.cl) SBX.cl.removeChannel(ch);
+  SBX.rtok = undefined;
 }
 
 /* 20_supabase_load_rows.js — Supabase: โหลดข้อมูลมาเป็นโครงสร้างหน้าเว็บ + แปลงเป็นแถวตาราง
@@ -4892,13 +4894,24 @@ function sbAudit(a) {
 // ---------- เรียลไทม์ ----------
 function sbRT() {
   if (SBX.ch || !SBX.cl) return;
-  SBX.ch = SBX.cl
-    .channel('ttm-live')
-    .on('postgres_changes', { event: '*', schema: 'public' }, () => {
-      clearTimeout(SBX.rt);
-      SBX.rt = setTimeout(sbRefresh, 700);
-    })
-    .subscribe();
+  const ch = SBX.cl.channel('ttm-live-' + Date.now());
+  SBX.ch = ch;
+  ch.on('postgres_changes', { event: '*', schema: 'public' }, () => {
+    clearTimeout(SBX.rt);
+    SBX.rt = setTimeout(sbRefresh, 400);
+  }).subscribe(st => {
+    if (SBX.ch !== ch) return; // ช่องเก่าที่ปิดไปแล้ว ไม่ต้องสนใจ
+    if (st == 'SUBSCRIBED') {
+      const back = SBX.rtok === 0;
+      SBX.rtok = 1;
+      SBX.rtn = 0;
+      // ต่อกลับมาได้หลังหลุด: โหลดสิ่งที่เปลี่ยนระหว่างหลุด
+      if (back) sbRefresh();
+    } else if (st == 'CHANNEL_ERROR' || st == 'TIMED_OUT' || st == 'CLOSED') {
+      SBX.rtok = 0;
+      sbRTRetry();
+    }
+  });
 }
 // มีช่องที่กรอกค้างไว้แต่ยังไม่บันทึกไหม (เช่น กรอกเลขมิเตอร์ไปครึ่งหนึ่งแล้วลุกไปดูอย่างอื่น)
 // ถ้ามี ยังไม่โหลดหน้าใหม่ ไม่งั้นค่าที่พิมพ์ไว้จะหาย
@@ -4924,9 +4937,54 @@ async function sbRefresh() {
   }
   try {
     await sbLoad();
+    SBX.last = Date.now();
+    // อัปเดตจากเรียลไทม์: วาดหน้าใหม่แบบเงียบ ไม่เล่นแอนิเมชันเข้าหน้าซ้ำ (กราฟ/การ์ดไม่กระพริบ)
+    document.documentElement.classList.add('rtq');
     R();
   } catch (x) {}
 }
+// ปิดช่องเดิม (ล้างตัวแปรก่อน เพื่อให้สัญญาณ "ปิด" ของช่องเดิมถูกมองข้าม)
+function sbRTDrop() {
+  const c = SBX.ch;
+  SBX.ch = null;
+  if (c)
+    try {
+      SBX.cl.removeChannel(c);
+    } catch (x) {}
+}
+// เรียลไทม์หลุด (มือถือพักหน้าจอ/สลับแอป/เน็ตหลุด): ต่อใหม่เอง แล้วโหลดข้อมูลล่าสุดที่อาจพลาดไป
+function sbRTRetry() {
+  if (!SBX.cl || !U) return;
+  clearTimeout(SBX.rtr);
+  SBX.rtr = setTimeout(() => {
+    if (!U) return;
+    sbRTDrop();
+    sbRT();
+  }, Math.min(30000, 1000 * 2 ** (SBX.rtn = (SBX.rtn || 0) + 1)));
+}
+// กลับมาที่หน้าเว็บ / เน็ตกลับมา: ดึงข้อมูลล่าสุดทันที และต่อเรียลไทม์ใหม่ถ้าหลุด
+function sbWake() {
+  if (!SBON || !U || !SBX.cl) return;
+  if (!SBX.rtok) {
+    SBX.rtn = 0;
+    sbRTDrop();
+    sbRT();
+  }
+  if (Date.now() - (SBX.last || 0) > 5000) {
+    clearTimeout(SBX.rt);
+    SBX.rt = setTimeout(sbRefresh, 150);
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState == 'visible') sbWake();
+});
+window.addEventListener('online', sbWake);
+window.addEventListener('pageshow', e => e.persisted && sbWake());
+// กันพลาด: ถ้าเรียลไทม์ใช้ไม่ได้ ดึงข้อมูลใหม่ทุก 30 วินาที (เฉพาะตอนเปิดหน้าอยู่)
+setInterval(() => {
+  if (SBON && U && document.visibilityState == 'visible' && !SBX.rtok && Date.now() - (SBX.last || 0) > 25000)
+    sbRefresh();
+}, 30000);
 
 if (SBON) {
   document.body.classList.add('sbon');
@@ -5502,6 +5560,7 @@ if (SBON) sbBoot().catch(x => alert('เชื่อมต่อระบบไ�
         .forEach(el => {
           if (el.dataset.rv) return;
           el.dataset.rv = '1';
+          if (document.documentElement.classList.contains('rtq')) return;
           if (el.getBoundingClientRect().top > innerHeight * 0.92) {
             el.classList.add('rv');
             io.observe(el);

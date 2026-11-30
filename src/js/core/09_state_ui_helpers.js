@@ -161,6 +161,7 @@ const go = (p, nh) => {
     const from = P;
     if (!nh && U) hsTag();
     P = p;
+    document.documentElement.classList.remove('rtq');
     R();
     // บันทึกหน้าที่ไปถึงจริง (ถ้าเมนูนั้นไม่มีสิทธิ์ ระบบจะพาไปหน้าอื่นเอง)
     if (!nh && U && P != from) hsPush({ p: P });

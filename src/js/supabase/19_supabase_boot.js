@@ -153,8 +153,9 @@ function sbReset() {
   Object.assign(D, d, { users: [], log: [], inv: [], tk: [], news: [], contacts: [] });
   SBX.snap = {};
   SBX.uid = null;
-  if (SBX.ch && SBX.cl) {
-    SBX.cl.removeChannel(SBX.ch);
-  }
+  const ch = SBX.ch;
   SBX.ch = null;
+  clearTimeout(SBX.rtr);
+  if (ch && SBX.cl) SBX.cl.removeChannel(ch);
+  SBX.rtok = undefined;
 }

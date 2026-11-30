@@ -1384,3 +1384,8 @@ input[type='search']::-webkit-search-decoration {
       rgba(24, 21, 38, 0.86) !important;
   }
 }
+
+/* ข้อมูลอัปเดตแบบเรียลไทม์: วาดหน้าใหม่โดยไม่เล่นแอนิเมชันเข้าหน้าซ้ำ (ไม่กระพริบ) */
+html.rtq #app .pb i {
+  animation: none;
+}

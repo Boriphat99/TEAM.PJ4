@@ -46,6 +46,7 @@
         .forEach(el => {
           if (el.dataset.rv) return;
           el.dataset.rv = '1';
+          if (document.documentElement.classList.contains('rtq')) return;
           if (el.getBoundingClientRect().top > innerHeight * 0.92) {
             el.classList.add('rv');
             io.observe(el);
