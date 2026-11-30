@@ -116,6 +116,8 @@ async function sbExpired() {
 }
 async function sbBoot() {
   await sbInit();
+  // ไม่ได้ใช้งานเกินเวลาที่กำหนดตั้งแต่ครั้งก่อน: ออกจากระบบก่อนเปิดหน้า (32_idle_timeout.js)
+  if (typeof idleBoot == 'function') await idleBoot();
   pubLoad(true);
   pubInfoLoad();
   const {
