@@ -44,7 +44,7 @@ function atf(n) {
       <button class="b b2" onclick="cm()">ยกเลิก</button>
       <button class="b" id="af_go" onclick="atfGo()">สร้างบัญชีและเปิดสัญญา</button>
     </div>`);
-  if (innerWidth > 800) $('#mc').style.maxWidth = '560px';
+  if (innerWidth > 734) $('#mc').style.maxWidth = '560px';
 }
 
 async function atfGo() {

@@ -17,7 +17,7 @@ canvas {
 select {
   touch-action: manipulation;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .top {
     flex-wrap: wrap;
   }

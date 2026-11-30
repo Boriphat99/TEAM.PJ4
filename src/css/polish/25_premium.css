@@ -306,7 +306,7 @@ html[data-theme='dark'] .ci {
 }
 
 /* ===================== 7) เมนูข้าง (คอมพิวเตอร์): ตามธีม — สว่าง = ขาว, มืด = ดำนิล ===================== */
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   /* ธีมสว่าง: พื้นขาว เส้นบางอุ่น เมนูที่เลือก = ทับทิมอ่อน */
   .sb {
     background: linear-gradient(180deg, #ffffff, #fdfbfa) !important;
@@ -433,7 +433,7 @@ html[data-theme='dark'] .ci {
 }
 
 /* ===================== 8) เมนูล่าง (มือถือ) ===================== */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .sb,
   html[data-theme='dark'] .sb {
     background: color-mix(in srgb, var(--cd) 90%, transparent) !important;
@@ -763,7 +763,7 @@ html[data-theme='dark'] .ac {
 }
 
 /* หน้าเข้าสู่ระบบบนมือถือ: ปุ่มภาษา/ธีมลอยทับโลโก้ — เว้นที่ด้านบน */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .al .logo {
     margin-top: 44px;
   }
@@ -910,7 +910,7 @@ img.slt:hover {
 }
 
 /* ===================== 21) มือถือ: แถบบน — โปรไฟล์ชิดซ้าย, ธีม/ภาษา/ออกจากระบบชิดขวา ทุกบทบาท ===================== */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .top {
     justify-content: flex-end !important;
     flex-wrap: wrap;
@@ -971,7 +971,7 @@ img.slt:hover {
 /* ===================== 23) มือถือ: ให้เลื่อนดูลื่น (โดยเฉพาะหน้าต่างดูสลิปและตารางสลิปของเจ้าของ) =====================
    สาเหตุที่เลื่อนช้าบน iPhone: พื้นหลังแบบ fixed + เบลอฉากหลัง (backdrop-filter) ใต้หน้าต่างป๊อปอัปและแถบเมนู
    + รูปย่อที่มีแอนิเมชันวิ่งตลอด ทำให้เครื่องต้องวาดหน้าจอใหม่ทุกเฟรมขณะเลื่อน */
-@media (max-width: 800px), (pointer: coarse) {
+@media (max-width: 734px), (pointer: coarse) {
   body,
   html[data-theme='dark'] body {
     background-attachment: scroll !important;
@@ -1022,7 +1022,7 @@ html:has(#mo[style*='flex']),
 html:has(#mo[style*='flex']) body {
   overflow: hidden;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .slv-img {
     min-height: 0;
   }
@@ -1166,7 +1166,7 @@ button,
   touch-action: manipulation;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   /* iPhone จะซูมหน้าเว็บอัตโนมัติเมื่อแตะช่องกรอกที่ตัวอักษรเล็กกว่า 16px — กำหนด 16px เพื่อไม่ให้หน้ากระโดด */
   input,
   select,
@@ -1341,7 +1341,7 @@ html[data-theme='dark'] .app::before,
 html[data-theme='dark'] .au::before {
   background-image: var(--s-veil), var(--hp-bg-d, none);
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .app::before,
   .au::before {
     background-image: var(--s-veil), var(--hp-bg-lm, var(--hp-bg-l, none));
@@ -1376,7 +1376,7 @@ html[data-theme='dark'] :where(.app) .cd {
 }
 
 /* ---------- คอมพิวเตอร์ (เมาส์) ---------- */
-@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 735px) and (hover: hover) and (pointer: fine) {
   :where(.app) .cd {
     -webkit-backdrop-filter: var(--s-blur);
     backdrop-filter: var(--s-blur);
@@ -1405,7 +1405,7 @@ html[data-theme='dark'] :where(.app) .cd {
 }
 
 /* ---------- เมนูข้างลอย (แท็บเล็ต + คอมพิวเตอร์) — ยังเป็นขาวในธีมสว่าง ดำนิลในธีมมืด ---------- */
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   .app .sb,
   html[data-theme='dark'] .app .sb {
     top: 14px;
@@ -1436,14 +1436,14 @@ html[data-theme='dark'] :where(.app) .cd {
     left: -8px;
   }
 }
-@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 735px) and (hover: hover) and (pointer: fine) {
   .app .sb,
   html[data-theme='dark'] .app .sb {
     -webkit-backdrop-filter: var(--s-blur);
     backdrop-filter: var(--s-blur);
   }
 }
-@media (min-width: 801px) and (max-height: 640px) {
+@media (min-width: 735px) and (max-height: 640px) {
   .app .sb {
     height: calc(100vh - 20px);
     top: 10px;
@@ -1452,7 +1452,7 @@ html[data-theme='dark'] :where(.app) .cd {
 }
 
 /* ---------- แท็บเล็ต: จัดกริดใหม่ให้ไม่บีบ ---------- */
-@media (min-width: 801px) and (max-width: 1099px) {
+@media (min-width: 735px) and (max-width: 1099px) {
   .dg3,
   .dg3b {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1483,7 +1483,7 @@ html[data-theme='dark'] :where(.app) .cd {
 }
 
 /* ---------- มือถือ: เมนูล่างลอยแบบ iOS (ไม่เบลอ เพื่อให้เลื่อนลื่น) ---------- */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   :where(.app) .cd,
   html[data-theme='dark'] :where(.app) .cd {
     background: var(--s-card-m);
@@ -1546,7 +1546,7 @@ html[data-theme='dark'] .au .cd.gc {
     backdrop-filter: var(--s-blur);
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .au .cd.gc,
   html[data-theme='dark'] .au .cd.gc {
     background: var(--s-card-m) !important;
@@ -1635,7 +1635,7 @@ html[data-theme='dark'] .au::before {
     center,
     80% center;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .app::before,
   .au::before,
   html[data-theme='dark'] .app::before,
@@ -2396,7 +2396,7 @@ html[data-theme='dark'] .apl .ap-dev .pvx {
 }
 
 /* จอสัมผัส/มือถือ: ไม่เบลอทีละกล่อง (ให้เลื่อนลื่น) ใช้กระจกทึบขึ้นแทน */
-@media (hover: none), (max-width: 800px) {
+@media (hover: none), (max-width: 734px) {
   .apl :is(.ap-tile, .ap-ol li, .ap-st > div, .ap-who span, .ap-more) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -2568,7 +2568,7 @@ html[data-theme='dark'] .au::before {
     var(--hp-bg-d) 78% center / cover no-repeat,
     #120b0e;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) .app::before,
   html:not([data-theme='dark']) .au::before {
     background:
@@ -2594,7 +2594,7 @@ html[data-theme='dark'] {
   --s-card-m: rgba(22, 16, 19, 0.8);
 }
 /* เมนูข้าง: กระจกโปร่ง เห็นรูป */
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   .app .sb {
     background: rgba(255, 255, 255, 0.7) !important;
   }
@@ -2701,7 +2701,7 @@ html[data-theme='dark'] .au .cd.gc {
     backdrop-filter: blur(6px);
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .au .cd.gc {
     background: rgba(255, 255, 255, 0.84) !important;
   }
@@ -2823,7 +2823,7 @@ html[data-theme='dark'] .app .mn :is(p.mu, small.mu):not(.cd *):not(.top *):not(
 }
 
 /* ===================== 34) มือถือ: แจ้งเตือนสั้น (toast) กว้างพอให้อยู่บรรทัดเดียว ===================== */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .ts {
     width: max-content !important;
     max-width: calc(100vw - 32px) !important;
@@ -2857,7 +2857,7 @@ html[data-theme='dark'] .au::before {
       center !important;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) .app::before,
   html:not([data-theme='dark']) .au::before,
   html[data-theme='dark'] .app::before,
@@ -2872,7 +2872,7 @@ html[data-theme='dark'] .au::before {
 /* ===================== 36) มือถือ: ให้สะอาดตาขึ้นกับภาพใหม่ =====================
    ภาพมีป้าย "แมนชั่น T&T" ตัวใหญ่ → การ์ดบนมือถือทึบขึ้นไม่ให้ตัวหนังสือในภาพโผล่ทะลุ
    ด้านบนจอ (แถบเมนู/หัวข้อ) ไล่สีให้นวลขึ้น อ่านหัวข้อง่าย · ด้านล่างยังเห็นอาคารชัด */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) {
     --s-card-m: rgba(255, 255, 255, 0.985);
   }
@@ -2964,7 +2964,7 @@ html[data-theme='dark'] .au::before {
       linear-gradient(180deg, rgba(5, 3, 4, 0.72), rgba(5, 3, 4, 0.6) 45%, rgba(5, 3, 4, 0.82));
   }
 }
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   html:not([data-theme='dark']) .app::before {
     background:
       linear-gradient(
@@ -3056,7 +3056,7 @@ html[data-theme='dark'] .au::before {
     var(--hp-bg-d) 50% 60% / cover no-repeat,
     var(--bg) !important;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) .app::before,
   html[data-theme='dark'] .app::before,
   html:not([data-theme='dark']) .au::before,
@@ -3081,7 +3081,7 @@ html[data-theme='dark'] :where(.app) .cd {
   background:
     linear-gradient(160deg, rgba(255, 220, 230, 0.05), rgba(255, 255, 255, 0) 45%), var(--s-card);
 }
-@media (min-width: 801px) and (hover: hover) {
+@media (min-width: 735px) and (hover: hover) {
   :where(.app) .cd {
     -webkit-backdrop-filter: var(--tw-blur);
     backdrop-filter: var(--tw-blur);
@@ -3089,7 +3089,7 @@ html[data-theme='dark'] :where(.app) .cd {
 }
 
 /* เมนูข้าง (คอม): กระจกฝ้า */
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   .app .sb {
     background: linear-gradient(
       180deg,
@@ -3112,7 +3112,7 @@ html[data-theme='dark'] .app .sb .nv.on {
 }
 
 /* แถบบน + เมนูล่างบนมือถือ: เบลอจริง (มีแค่ 2 ชิ้น ไม่หน่วง) */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .app .top {
     background: rgba(255, 249, 244, 0.72) !important;
     -webkit-backdrop-filter: blur(18px) saturate(170%);
@@ -3248,7 +3248,7 @@ html:not([data-theme='dark']) .au::before {
 html[data-theme='dark'] .au .al {
   background: linear-gradient(90deg, rgba(30, 12, 20, 0.62), rgba(30, 12, 20, 0.2)) !important;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) .au::before {
     background:
       linear-gradient(
@@ -3385,7 +3385,7 @@ html[data-theme='dark'] .ts {
     transform: translate(-50%, -12px) scale(0.97);
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .ts {
     top: calc(10px + env(safe-area-inset-top, 0px)) !important;
     border-radius: 18px !important;
@@ -3720,7 +3720,7 @@ html[data-theme='dark'] .thm svg {
   filter: none !important;
 }
 /* หน้าเข้าสู่ระบบบนมือถือ: ปุ่มภาษา/ธีมอยู่บนภาพส่วนเข้ม → ใช้สีขาว */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) #app:has(.au) .tgl .seg {
     background: rgba(255, 255, 255, 0.2) !important;
   }
@@ -3904,7 +3904,7 @@ html[data-theme='dark'] body .au::before {
     var(--hp-bg-d) 50% 58% / cover no-repeat,
     var(--bg) !important;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) body .au::before {
     background:
       linear-gradient(
@@ -3954,7 +3954,7 @@ html:not([data-theme='dark']) :where(.app) .cd {
     0 0 0 1px rgba(110, 60, 50, 0.05),
     var(--s-sh);
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   :where(.app) .cd,
   html[data-theme='dark'] :where(.app) .cd,
   .au .cd.gc,
@@ -3964,7 +3964,7 @@ html:not([data-theme='dark']) :where(.app) .cd {
 }
 
 /* ---------- เมนูข้าง / แถบบน / เมนูล่าง ---------- */
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   .app .sb,
   html[data-theme='dark'] .app .sb {
     background: linear-gradient(
@@ -3979,7 +3979,7 @@ html:not([data-theme='dark']) :where(.app) .cd {
     border-color: rgba(226, 216, 255, 0.08) !important;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .app .top,
   html[data-theme='dark'] .app .top {
     background: var(--gh-bar) !important;
@@ -4201,7 +4201,7 @@ html[data-theme='dark'] .ap-dev .pv {
 }
 
 /* หน้าเข้าสู่ระบบ: แผงฟอร์มยังโปร่งเห็นอาคาร แต่เป็นครีมอุ่น (ไม่อมชมพู) / ม่วงคราม */
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   .au .cd.gc {
     background: rgba(255, 251, 246, 0.8) !important;
   }
@@ -4209,13 +4209,13 @@ html[data-theme='dark'] .ap-dev .pv {
     background: rgba(14, 12, 26, 0.58) !important;
   }
 }
-@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 735px) and (hover: hover) and (pointer: fine) {
   .au .cd.gc {
     -webkit-backdrop-filter: blur(18px) saturate(115%);
     backdrop-filter: blur(18px) saturate(115%);
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .au .cd.gc {
     background: rgba(255, 252, 248, 0.95) !important;
   }
@@ -4442,7 +4442,7 @@ html[data-theme='dark'] .seg span:not(.on) {
 .apl .ap-nav .seg span:not(.on) {
   color: var(--ap-mu) !important;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .app .sb .nv:not(.on) :is(span, i, svg) {
     color: var(--mu) !important;
   }
@@ -4490,7 +4490,7 @@ html[data-theme='dark'] {
   );
   --m-bar: rgba(16, 14, 28, 0.93);
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) body .app::before,
   html[data-theme='dark'] body .app::before {
     background:
@@ -4527,14 +4527,14 @@ html[data-theme='dark'] {
       #1b1018 !important;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   /* กล่องข้อความแจ้ง: พื้นทึบ ไม่ให้ภาพหัวหน้าโผล่ทะลุตัวหนังสือ */
   .app .note,
   html[data-theme='dark'] .app .note {
     background: linear-gradient(var(--wa-bg), var(--wa-bg)), var(--cd) !important;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   /* ป้ายเล็ก/ไอคอนหัวหน้าที่วางบนภาพหัวหน้า: พื้นทึบ อ่านชัด */
   .app :is(.pchip, .hd2 .ci, .mn > .ci, .hd2 > i),
   html[data-theme='dark'] .app :is(.pchip, .hd2 .ci, .mn > .ci, .hd2 > i) {
@@ -4549,7 +4549,7 @@ html[data-theme='dark'] {
   padding: 22px 16px;
 }
 /* มือถือ: การ์ดทึบเต็มที่ ตัวหนังสือป้ายในรูปไม่โผล่ทะลุการ์ด (เห็นรูปเฉพาะช่องว่างระหว่างการ์ด) */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   :where(.app) .cd,
   html[data-theme='dark'] :where(.app) .cd {
     background: var(--cd) !important;
@@ -4583,7 +4583,7 @@ html[data-theme='dark'] .ln2 {
   background: var(--cd) !important;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   /* แถบแท็บที่วางบนรูป: พื้นทึบ อ่านชัด */
   .app .mn > .tabs,
   html[data-theme='dark'] .app .mn > .tabs {
@@ -4593,7 +4593,7 @@ html[data-theme='dark'] .ln2 {
     padding-right: 6px;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   /* ตัวหนังสือที่วางบนรูปตรง ๆ (นอกการ์ด) บนมือถือ: ให้มีพื้นรองหรือสีเข้มขึ้น อ่านชัด */
   .app .mn > .ch,
   html[data-theme='dark'] .app .mn > .ch {
@@ -4675,7 +4675,7 @@ html[data-theme='dark'] body .app::before {
     var(--hp-bg-d) 50% 60% / cover no-repeat,
     var(--bg) !important;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   html:not([data-theme='dark']) body .app::before,
   html[data-theme='dark'] body .app::before {
     background:
@@ -4700,7 +4700,7 @@ html[data-theme='dark'] body .app::before {
   font-size: 16px;
   line-height: 1.45;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .wrap.au .al p.mu {
     font-size: 14px;
   }
@@ -4710,7 +4710,7 @@ html[data-theme='dark'] body .app::before {
    แถบที่อยู่ของเบราว์เซอร์ซ่อน/แสดงตอนเลื่อน ทำให้ความสูงจอเปลี่ยน
    ชั้นภาพที่ยึดบน-ล่าง (inset: 0) จึงยืดตามและภาพ cover ถูกย่อ/ขยาย
    ให้ชั้นภาพสูงคงที่เท่าจอตอนแถบซ่อน (100lvh) ภาพจึงนิ่ง */
-@media (hover: none), (max-width: 800px) {
+@media (hover: none), (max-width: 734px) {
   .apl::before,
   .au::before,
   .app::before {
@@ -4724,7 +4724,7 @@ html[data-theme='dark'] body .app::before {
 /* ===== 47. มือถือ: แถบเมนูล่างไม่เลื่อนเองเมื่อกดเมนู =====
    ปิดการดีดเข้าตำแหน่งปุ่ม (scroll-snap) เพราะตอนวาดแถบใหม่หลังเปลี่ยนหน้า
    เบราว์เซอร์จะดีดให้ปุ่มใดปุ่มหนึ่งอยู่กลางจอ ทำให้แถบเลื่อนไปจากที่ผู้ใช้วางไว้ */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .sb {
     scroll-snap-type: none !important;
   }

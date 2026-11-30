@@ -138,7 +138,7 @@ button {
 }
 
 /* มือถือ: ช่องกรอก 16px กัน iOS ซูมหน้าจออัตโนมัติเมื่อแตะ และป้ายเมนูล่างอ่านง่ายขึ้น */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   input,
   select,
   textarea {

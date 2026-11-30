@@ -128,7 +128,7 @@ textarea:focus {
   margin: 0 0 8px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .wrap.au .al .logo {
     position: static;
     margin-bottom: 14px;

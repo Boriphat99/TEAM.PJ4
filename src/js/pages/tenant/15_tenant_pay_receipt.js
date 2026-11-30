@@ -488,7 +488,7 @@ function rc(id) {
   mo(
     `<div id="rcimg" style="background:#fff;padding:2px;border-radius:14px">${rcpHTML(i)}</div><br><div class="np" style="display:flex;gap:8px;flex-wrap:wrap"><button class="b gr" onclick="si('${id}')">⬇ บันทึกรูปใบเสร็จ</button>${innerWidth > 800 ? '<button class="b b2" onclick="try{window.print()}catch(x){}">พิมพ์</button>' : ''}<button class="b b2" onclick="cm()">ปิด</button></div>`
   );
-  if (innerWidth > 800) $('#mc').style.maxWidth = '560px';
+  if (innerWidth > 734) $('#mc').style.maxWidth = '560px';
 }
 async function si(id) {
   const i = gi(id),

@@ -60,7 +60,7 @@ button,
 }
 
 /* ---------- แท็บเล็ต (เมนูข้างแบบไอคอน) ---------- */
-@media (min-width: 801px) and (max-width: 1099px) {
+@media (min-width: 735px) and (max-width: 1099px) {
   .top input {
     min-width: 0;
   }
@@ -71,7 +71,7 @@ button,
 }
 
 /* ---------- มือถือ ---------- */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   /* เนื้อหา: เว้นท้ายหน้าไม่ให้ถูกแถบเมนูล่างบัง (รวมพื้นที่ปลอดภัยของ iPhone) */
   .mn {
     --padt: 14px;

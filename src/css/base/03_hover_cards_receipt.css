@@ -208,7 +208,7 @@ tr:hover td {
   gap: 14px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .pf {
     grid-template-columns: 1fr;
   }

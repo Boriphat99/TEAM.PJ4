@@ -329,7 +329,7 @@ tr:hover td {
   display: none;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .wrap.au {
     min-height: auto;
   }

@@ -3239,7 +3239,7 @@ function rc(id) {
   mo(
     `<div id="rcimg" style="background:#fff;padding:2px;border-radius:14px">${rcpHTML(i)}</div><br><div class="np" style="display:flex;gap:8px;flex-wrap:wrap"><button class="b gr" onclick="si('${id}')">⬇ บันทึกรูปใบเสร็จ</button>${innerWidth > 800 ? '<button class="b b2" onclick="try{window.print()}catch(x){}">พิมพ์</button>' : ''}<button class="b b2" onclick="cm()">ปิด</button></div>`
   );
-  if (innerWidth > 800) $('#mc').style.maxWidth = '560px';
+  if (innerWidth > 734) $('#mc').style.maxWidth = '560px';
 }
 async function si(id) {
   const i = gi(id),
@@ -5925,7 +5925,7 @@ async function vsl(id) {
     ? `<div class="slv-img"><div class="slv-ld">กำลังโหลดรูปสลิป…</div><img id="slvimg" decoding="async" alt="สลิปโอนเงินห้อง ${e(i.room)}" style="display:none"></div>`
     : `<div class="slv-none">${i.mt == 'cash' ? NI('cash') + 'ชำระเป็นเงินสดที่เคาน์เตอร์ — ไม่มีสลิปโอนเงิน' : 'ผู้เช่ายังไม่ได้ส่งสลิปโอนเงินสำหรับบิลนี้'}</div>`;
   mo(`<h3>สลิปโอนเงินที่ผู้เช่าส่งมา</h3><small class="mu">${e(i.id)}</small>${body}${info}${btns}`);
-  if (innerWidth > 800) $('#mc').style.maxWidth = '520px';
+  if (innerWidth > 734) $('#mc').style.maxWidth = '520px';
   if (!i.slip) return;
   const src = await slipSrc(i),
     im = $('#slvimg'),
@@ -6035,7 +6035,7 @@ function atf(n) {
       <button class="b b2" onclick="cm()">ยกเลิก</button>
       <button class="b" id="af_go" onclick="atfGo()">สร้างบัญชีและเปิดสัญญา</button>
     </div>`);
-  if (innerWidth > 800) $('#mc').style.maxWidth = '560px';
+  if (innerWidth > 734) $('#mc').style.maxWidth = '560px';
 }
 
 async function atfGo() {

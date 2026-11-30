@@ -171,7 +171,7 @@ html[data-theme='dark'] .sb {
   background: var(--sb) !important;
   border-color: var(--ln);
 }
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   .app {
     display: grid;
     grid-template-columns: var(--sbw) minmax(0, 1fr);
@@ -241,7 +241,7 @@ html[data-theme='dark'] .sb {
     transform: translate(0, -50%);
   }
 }
-@media (min-width: 801px) and (max-height: 640px) {
+@media (min-width: 735px) and (max-height: 640px) {
   .sb {
     overflow-y: auto;
   }
@@ -352,7 +352,7 @@ html[data-theme='dark'] .nv.on {
   align-items: center;
   gap: 12px;
 }
-@media (min-width: 801px) {
+@media (min-width: 735px) {
   .top {
     position: sticky;
     top: 0;
@@ -608,7 +608,7 @@ html[data-theme='dark'] .sq .hot {
   grid-column: 2;
   margin-top: 0 !important;
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .mn > .cd[style*='max-width:520px'] {
     display: block;
   }
@@ -855,7 +855,7 @@ body.is-busy::after {
   border-color: var(--ac);
   transform: translateY(-2px);
 }
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .totop {
     bottom: calc(86px + env(safe-area-inset-bottom, 0px));
     right: 14px;
@@ -892,7 +892,7 @@ html.theme-anim .thm svg {
 }
 
 /* ---------- มือถือ / แท็บเล็ต ---------- */
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .sbt {
     display: none;
   }

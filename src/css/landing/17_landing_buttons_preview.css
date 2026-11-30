@@ -47,7 +47,7 @@ html[data-theme='dark'] .hb:hover {
   height: 440px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 734px) {
   .ph {
     height: 430px;
   }
