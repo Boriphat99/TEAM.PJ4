@@ -11554,3 +11554,86 @@ html.rtq #app .pb i {
   animation: none;
 }
 
+/* แถบเลื่อน: พื้นโปร่งใส เห็นรูปพื้นหลัง · ตัวจับเรียวมน สีตามโหมด (สว่าง/มืด) */
+:root {
+  --osb: rgba(122, 52, 70, 0.42);
+  --osb-h: rgba(176, 16, 48, 0.7);
+}
+html[data-theme='dark'] {
+  --osb: rgba(255, 214, 226, 0.3);
+  --osb-h: rgba(255, 92, 122, 0.75);
+}
+/* หน้าหลัก (คอม): ซ่อนแถบของเบราว์เซอร์ ใช้แถบลอยแทน (31_overlay_scrollbar.js) */
+html.osb {
+  scrollbar-width: none;
+}
+html.osb::-webkit-scrollbar {
+  display: none;
+}
+.osb-r {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  z-index: 2147483000;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.osb-r.on,
+.osb-r:hover {
+  opacity: 1;
+}
+.osb-r.off {
+  display: none;
+}
+.osb-r i {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--osb);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: width 0.18s ease, right 0.18s ease, background-color 0.18s ease;
+  cursor: grab;
+  will-change: transform;
+}
+.osb-r:hover i,
+.osb-r.drag i {
+  width: 9px;
+  right: 2px;
+  background: var(--osb-h);
+}
+.osb-r.drag i {
+  cursor: grabbing;
+}
+@media print {
+  .osb-r {
+    display: none !important;
+  }
+}
+/* กล่องที่เลื่อนได้ข้างใน (ตาราง หน้าต่าง ฯลฯ): แถบเลื่อนเรียว พื้นโปร่งใส */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--osb) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--osb);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--osb-h);
+}
+
