@@ -7562,7 +7562,8 @@ function idleCheck() {
       if (!U) go('login');
       alert(idleMsg(r));
     }, 500);
-  } else if (gone >= lim - 60000 && !idleWarn) {
+  } else if (gone >= lim - 60000 && !idleWarn && $('#dg').style.display != 'flex') {
+    // ไม่ทับกล่องยืนยันที่เปิดค้างอยู่ (เช่น ยืนยันอนุมัติสลิป)
     idleWarn = 1;
     alert('ยังใช้งานอยู่ไหม?\nระบบจะออกจากระบบอัตโนมัติในอีก 1 นาที ถ้าไม่ได้ใช้งาน\nกด "ตกลง" เพื่อใช้งานต่อ');
     const d = $('#dg');
