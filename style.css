@@ -11556,17 +11556,17 @@ html.rtq #app .pb i {
 
 /* แถบเลื่อน: พื้นโปร่งใส เห็นรูปพื้นหลัง · ตัวจับเรียวมน สีตามโหมด (สว่าง/มืด) */
 :root {
-  --osb: rgba(255, 255, 255, 0.86);
-  --osb-c: rgba(120, 108, 104, 0.55);
-  --osb-h: #fff;
-  --osb-tr: rgba(255, 255, 255, 0.22);
-  --osb-ed: rgba(60, 40, 40, 0.28);
+  --osb: linear-gradient(180deg, #f3dfae, #c9a45c);
+  --osb-c: #c9a45c;
+  --osb-h: linear-gradient(180deg, #f7e7c0, #d6b26a);
+  --osb-tr: rgba(201, 164, 92, 0.25);
+  --osb-ed: rgba(90, 60, 20, 0.35);
 }
 html[data-theme='dark'] {
-  --osb: rgba(255, 255, 255, 0.5);
-  --osb-c: rgba(200, 192, 200, 0.4);
-  --osb-h: rgba(255, 255, 255, 0.78);
-  --osb-tr: rgba(255, 255, 255, 0.1);
+  --osb: linear-gradient(180deg, #f3dfae, #c9a45c);
+  --osb-c: #c9a45c;
+  --osb-h: linear-gradient(180deg, #f7e7c0, #d6b26a);
+  --osb-tr: rgba(201, 164, 92, 0.22);
   --osb-ed: rgba(0, 0, 0, 0.35);
 }
 /* หน้าหลัก (คอม): ซ่อนแถบของเบราว์เซอร์ ใช้แถบลอยแทน (31_overlay_scrollbar.js) */
