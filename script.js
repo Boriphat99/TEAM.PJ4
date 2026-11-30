@@ -255,6 +255,7 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 กลุ่มผู้ใช้งาน เจ้าของ · ผู้ดูแล · ผู้เช่า|user groups: owner · admin · tenant
 กลุ่ม|groups
 การดำเนินการด่วน|Quick actions
+กลุ่มผู้ใช้งาน|user groups
 บันทึกรูป QR|Save QR image
 จ่ายจากมือถือเครื่องนี้: บันทึกรูป QR แล้วเปิดแอปธนาคาร เลือกสแกนจากรูปในเครื่อง|Paying on this phone? Save the QR image, then open your banking app and scan it from your photos
 ✓ บันทึกรูป QR แล้ว|✓ QR image saved
@@ -1500,7 +1501,7 @@ const home0 = () => {
   ];
   const stats = [
     [D.rooms.length, 'ห้องพักที่จัดการในระบบ'],
-    ['3', 'กลุ่มผู้ใช้งาน เจ้าของ · ผู้ดูแล · ผู้เช่า'],
+    ['3', 'กลุ่มผู้ใช้งาน<span class="ap-rl"><span>เจ้าของ</span><i> · </i><span>ผู้ดูแล</span><i> · </i><span>ผู้เช่า</span></span>'],
     ['฿' + D.set.rate, 'ค่าไฟต่อหน่วย คำนวณอัตโนมัติ'],
   ];
   const PIF = pinfo(),
