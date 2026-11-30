@@ -1392,18 +1392,18 @@ html.rtq #app .pb i {
 
 /* แถบเลื่อน: พื้นโปร่งใส เห็นรูปพื้นหลัง · ตัวจับเรียวมน สีตามโหมด (สว่าง/มืด) */
 :root {
-  --osb: linear-gradient(180deg, #f3dfae, #c9a45c);
-  --osb-c: #c9a45c;
-  --osb-h: linear-gradient(180deg, #f7e7c0, #d6b26a);
-  --osb-tr: rgba(201, 164, 92, 0.25);
-  --osb-ed: rgba(90, 60, 20, 0.35);
+  --osb: linear-gradient(180deg, #8d7f7a, #6d605c);
+  --osb-c: #8d7f7a;
+  --osb-h: linear-gradient(180deg, #a3948e, #7d6f6a);
+  --osb-tr: rgba(255, 255, 255, 0.18);
+  --osb-ed: rgba(255, 255, 255, 0.6);
 }
 html[data-theme='dark'] {
-  --osb: linear-gradient(180deg, #f3dfae, #c9a45c);
-  --osb-c: #c9a45c;
-  --osb-h: linear-gradient(180deg, #f7e7c0, #d6b26a);
-  --osb-tr: rgba(201, 164, 92, 0.22);
-  --osb-ed: rgba(0, 0, 0, 0.35);
+  --osb: linear-gradient(180deg, #8d7f7a, #6d605c);
+  --osb-c: #8d7f7a;
+  --osb-h: linear-gradient(180deg, #a3948e, #7d6f6a);
+  --osb-tr: rgba(255, 255, 255, 0.12);
+  --osb-ed: rgba(255, 255, 255, 0.45);
 }
 /* หน้าหลัก (คอม): ซ่อนแถบของเบราว์เซอร์ ใช้แถบลอยแทน (31_overlay_scrollbar.js) */
 html.osb {
