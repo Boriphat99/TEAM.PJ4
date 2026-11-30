@@ -11508,39 +11508,28 @@ input[type='search']::-webkit-search-decoration {
   margin-right: auto;
 }
 
-/* ตัวเลขสรุป: หัวข้อ + บรรทัดรองตัวเล็ก */
-.apl .ap-st small {
-  font-weight: 600;
-  color: var(--ap-tx);
-}
-.apl .ap-sub {
-  display: block;
-  margin-top: 4px;
-  font-style: normal;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--ap-mu);
-}
-.apl .ap-sub span {
-  white-space: nowrap;
-}
-.apl .ap-sub span + span::before {
-  content: '·';
-  margin: 0 6px;
-  opacity: 0.6;
+/* มือถือ: การ์ด "กลุ่มผู้ใช้งาน" แยกชื่อกลุ่มเป็นรายการย่อยตัวเล็ก (คอม/iPad ใช้ข้อความเดิม) */
+.apl .ap-st .ap-mo {
+  display: none;
 }
 @media (max-width: 734px) {
-  .apl .ap-st small {
-    font-size: 14px;
+  .apl .ap-st .ap-pc {
+    display: none;
   }
-  .apl .ap-sub {
-    font-size: 12px;
+  .apl .ap-st .ap-mo {
+    display: inline;
   }
-  .apl .ap-sub span {
+  .apl .ap-st .ap-mo em {
     display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: 12.5px;
+    line-height: 1.75;
+    opacity: 0.85;
   }
-  .apl .ap-sub span + span::before {
-    content: none;
+  .apl .ap-st .ap-mo em span {
+    display: block;
+    white-space: nowrap;
   }
 }
 

@@ -255,10 +255,7 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 กลุ่มผู้ใช้งาน เจ้าของ · ผู้ดูแล · ผู้เช่า|user groups: owner · admin · tenant
 กลุ่ม|groups
 การดำเนินการด่วน|Quick actions
-จัดการในระบบ|managed in the system
-ค่าไฟต่อหน่วย|Electricity per unit
-คำนวณอัตโนมัติ|calculated automatically
-กลุ่มผู้ใช้งาน|User groups
+กลุ่มผู้ใช้งาน|user groups
 บันทึกรูป QR|Save QR image
 จ่ายจากมือถือเครื่องนี้: บันทึกรูป QR แล้วเปิดแอปธนาคาร เลือกสแกนจากรูปในเครื่อง|Paying on this phone? Save the QR image, then open your banking app and scan it from your photos
 ✓ บันทึกรูป QR แล้ว|✓ QR image saved
@@ -1503,9 +1500,9 @@ const home0 = () => {
     ['☰', 'รายงาน', 'สรุปรายได้และสถานะการชำระเงิน'],
   ];
   const stats = [
-    [D.rooms.length, 'ห้องพัก', 'จัดการในระบบ'],
-    ['3', 'กลุ่มผู้ใช้งาน', '<span>เจ้าของ</span> <span>ผู้ดูแล</span> <span>ผู้เช่า</span>'],
-    ['฿' + D.set.rate, 'ค่าไฟต่อหน่วย', 'คำนวณอัตโนมัติ'],
+    [D.rooms.length, 'ห้องพักที่จัดการในระบบ'],
+    ['3', '<span class="ap-pc">กลุ่มผู้ใช้งาน เจ้าของ · ผู้ดูแล · ผู้เช่า</span><span class="ap-mo">กลุ่มผู้ใช้งาน<em><span>เจ้าของ</span><span>ผู้ดูแล</span><span>ผู้เช่า</span></em></span>'],
+    ['฿' + D.set.rate, 'ค่าไฟต่อหน่วย คำนวณอัตโนมัติ'],
   ];
   const PIF = pinfo(),
     tel = PIF.phone.replace(/[^0-9+]/g, ''),
@@ -1541,7 +1538,7 @@ const home0 = () => {
   <div class="ap-in">
     <h2 class="ap-r">ข้อมูลหอพัก</h2>
     <div class="ap-who ap-r"><small>รองรับผู้ใช้งาน 3 กลุ่ม</small><div><span>${IC.rooms} เจ้าของหอพัก</span><span>${IC.set} ผู้ดูแลระบบ</span><span>${PI} ผู้เช่า</span></div></div>
-    <div class="ap-st">${stats.map(x => `<div class="ap-r"><b>${x[0]}</b><small>${x[1]}</small><em class="ap-sub">${x[2]}</em></div>`).join('')}</div>
+    <div class="ap-st">${stats.map(x => `<div class="ap-r"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>
     <p class="ap-note">ตัวเลขอ้างอิงจากการตั้งค่าของหอพัก ${e(D.set.name || 'T&T Mansion')}</p>
   </div>
 </section>
