@@ -1368,3 +1368,19 @@ input[type='search']::-webkit-search-decoration {
     white-space: nowrap;
   }
 }
+
+/* โหมดมืดบนมือถือ: ให้โทนการ์ดเหมือนบนคอม (สีม่วงเข้มแบบเดียวกัน เห็นรูปพื้นหลังจางๆ)
+   ไม่ใช้เบลอเพื่อให้เลื่อนลื่นบนมือถือ จึงทึบกว่าบนคอมเล็กน้อยให้อ่านง่าย */
+@media (max-width: 734px) {
+  html[data-theme='dark'] :where(.app) .cd {
+    background: linear-gradient(160deg, rgba(200, 185, 255, 0.06), rgba(255, 255, 255, 0) 42%),
+      rgba(24, 21, 38, 0.86) !important;
+  }
+}
+@media (pointer: coarse) {
+  html[data-theme='dark'] .apl :is(.ap-tile, .ap-ol li, .ap-st > div, .ap-who span, .ap-ck, .ap-more),
+  html[data-theme='dark'] .apl :is(.ap-vbox, .ap-qs) {
+    background: linear-gradient(160deg, rgba(200, 185, 255, 0.06), rgba(255, 255, 255, 0) 42%),
+      rgba(24, 21, 38, 0.86) !important;
+  }
+}
