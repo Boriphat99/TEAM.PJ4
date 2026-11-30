@@ -3536,7 +3536,9 @@ async function xc() {
       'ยอดสุทธิ',
       'สถานะ',
       'วิธีชำระ',
+      'วันที่ชำระ',
     ],
+    p2 = n => String(n).padStart(2, '0'),
     // กันสูตรใน Excel: ข้อความที่ขึ้นต้นด้วย = + - @ ให้ใส่ ' นำหน้า (ตัวเลขไม่แตะ)
     q = v => {
       let s = String(v ?? '');
@@ -3555,6 +3557,10 @@ async function xc() {
       tot(i),
       SL[st(i)][0],
       i.mt == 'qr' ? 'QR' : i.mt == 'cash' ? 'เงินสด' : '',
+      // วันที่ชำระ (วว/ดด/ปปปป ชช:นน ปี พ.ศ.) · ยังไม่ชำระ = ว่าง
+      i.paid && st(i) == 'paid'
+        ? (d => p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + (d.getFullYear() + 543) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()))(new Date(i.paid))
+        : '',
     ]),
     txt = '\ufeff' + [h, ...rows].map(x => x.map(q).join(',')).join('\n'),
     blob = new Blob([txt], { type: 'text/csv;charset=utf-8' });
