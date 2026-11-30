@@ -3557,9 +3557,15 @@ async function xc() {
       tot(i),
       SL[st(i)][0],
       i.mt == 'qr' ? 'QR' : i.mt == 'cash' ? 'เงินสด' : '',
-      // วันที่ชำระ (วว/ดด/ปปปป ชช:นน ปี พ.ศ.) · ยังไม่ชำระ = ว่าง
+      // วันที่ชำระ เช่น "29 ต.ค. 2569 11:21 น." (เป็นข้อความ Excel จึงแสดงครบ ไม่กลายเป็น ####) · ยังไม่ชำระ = ว่าง
       i.paid && st(i) == 'paid'
-        ? (d => p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + (d.getFullYear() + 543) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()))(new Date(i.paid))
+        ? (d =>
+            d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) +
+            ' ' +
+            p2(d.getHours()) +
+            ':' +
+            p2(d.getMinutes()) +
+            ' น.')(new Date(i.paid))
         : '',
     ]),
     txt = '\ufeff' + [h, ...rows].map(x => x.map(q).join(',')).join('\n'),
