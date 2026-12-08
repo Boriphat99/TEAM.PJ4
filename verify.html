@@ -2,6 +2,10 @@
 <html lang="th">
   <head>
     <meta charset="utf-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- กันเว็บอื่นเอาหน้านี้ไปซ้อนใน iframe เพื่อหลอกให้กดปุ่ม (clickjacking) สำหรับโฮสต์ที่ตั้ง header ไม่ได้ เช่น GitHub Pages -->
+    <style id="fb">html{display:none!important}</style>
+    <script>if(self===top){var f=document.getElementById('fb');f.parentNode.removeChild(f)}else{top.location=self.location}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>ตรวจสอบใบเสร็จรับเงิน · T&amp;T Mansion</title>
