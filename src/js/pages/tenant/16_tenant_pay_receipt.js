@@ -1,12 +1,10 @@
-/* 15_tenant_pay_receipt.js — ผู้เช่า: บิลของฉัน แจ้งชำระ/สลิป ใบเสร็จ
-   (แยกมาจาก script.js บรรทัด 1096-1152; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 16_tenant_pay_receipt.js — ผู้เช่า: บิลของฉัน แจ้งชำระ/สลิป ใบเสร็จ */
 // ---- tenant pages ----
 pg.my = () => {
   const l = D.inv.filter(i => mine(i) && i.s != 'paid');
   return `<h2>ใบแจ้งหนี้ของฉัน</h2><p class="mu">${U.room ? 'ห้อง ' + U.room : U.out ? 'ย้ายออกแล้ว' : 'ยังไม่ได้จัดห้อง'} · ${e(U.name)}</p>${U.room || U.out ? '' : `<div class="note">${NI('info')}ลงทะเบียนสำเร็จแล้ว รอผู้ดูแลจัดห้องพักให้ จึงจะมีใบแจ้งหนี้</div>`}${U.out ? '<div class="note">คุณย้ายออกแล้ว · ชำระบิลที่ค้างอยู่ได้ที่หน้านี้ หลังชำระครบบัญชีจะเข้าใช้งานไม่ได้อีก</div>' : ''}<div class="note">${NI('cash')}ชำระผ่าน PromptPay QR · หากต้องการชำระเงินสด สามารถชำระได้ที่หน้าเคาน์เตอร์</div><div style="margin-top:14px;display:grid;gap:14px">${
     l
       .map(i => {
-        const s = st(i);
         return `<div class="cd"><div style="display:flex;justify-content:space-between"><b>${mlab(i)}</b>${pill(i)}</div><div class="big">฿${fm(tot(i))}</div>${i.fin ? '' : `<div class="bd mu"><span>ค่าเช่า</span><span>฿${fm(i.rent)}</span></div>`}<div class="bd mu"><span>ค่าไฟ ${i.u} หน่วย × ${brate(i)}</span><span>฿${fm(i.el)}</span></div>${i.x ? `<div class="bd mu"><span>${e(i.xn || 'ค่าใช้จ่ายเพิ่มเติม')}</span><span>฿${fm(i.x)}</span></div>` : ''}${tot(i) > base(i) ? `<div class="bd" style="color:#fb7185"><span>ค่าปรับ</span><span>฿${fm(tot(i) - base(i))}</span></div>` : ''}<p class="mu">ครบกำหนด ${dt(due(i))}</p>${i.s == 'unpaid' && i.rj ? `<div class="note" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca">${NI('warn')}สลิปถูกปฏิเสธ: ${e(i.rj)}<br>กรุณาตรวจสอบแล้วส่งสลิปใหม่</div>` : ''}${i.s == 'pending' ? '<span class="mu">รอผู้ดูแลตรวจสอบ · ส่งสลิปผิดแก้ไขได้ก่อนผู้ดูแลยืนยัน</span> ' : ''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="b" onclick="vi('${i.id}')">ดูใบแจ้งหนี้</button>${i.s == 'pending' && i.mt != 'cash' ? `<button class="b b2" onclick="pm('${i.id}')">แก้ไข/ส่งสลิปใหม่</button>` : ''}</div></div>`;
       })
       .join('') || `<div class="cd mu empty-ok">${NI('ok')}ไม่มีบิลค้างชำระ</div>`
@@ -101,112 +99,6 @@ async function qrSave(id) {
   } catch (z) {
     alert('บันทึกรูป QR ไม่สำเร็จ: ' + thErr(z));
   }
-}
-// ---------- ตรวจสลิปเบื้องต้นจาก QR มุมสลิป (mini QR ตามมาตรฐานธนาคารไทย) ----------
-// ในQR มีรหัสธนาคารที่โอน + เลขอ้างอิงรายการ (ไม่มียอดเงิน) ใช้กันสลิปซ้ำ และให้ผู้ดูแลเห็นเลขอ้างอิง
-// อ่านด้วย BarcodeDetector ของเบราว์เซอร์ถ้ามี ไม่มีจึงโหลด jsQR (ครั้งแรกที่ใช้)
-let SLIPQ = null; // { ref, bank } | { none: 1 } | null (ยังอ่านไม่เสร็จ)
-const BANKS = {
-  '002': 'กรุงเทพ',
-  '004': 'กสิกรไทย',
-  '006': 'กรุงไทย',
-  '011': 'ทหารไทยธนชาต',
-  '014': 'ไทยพาณิชย์',
-  '022': 'ซีไอเอ็มบี ไทย',
-  '024': 'ยูโอบี',
-  '025': 'กรุงศรีอยุธยา',
-  '030': 'ออมสิน',
-  '033': 'อาคารสงเคราะห์',
-  '034': 'ธ.ก.ส.',
-  '066': 'อิสลามแห่งประเทศไทย',
-  '067': 'ทิสโก้',
-  '069': 'เกียรตินาคินภัทร',
-  '073': 'แลนด์ แอนด์ เฮ้าส์',
-};
-const bankName = c => (c ? 'ธนาคาร' + (BANKS[c] || ' รหัส ' + c) : '');
-// อ่าน TLV (รหัส 2 หลัก + ความยาว 2 หลัก + ค่า)
-function tlvRead(s) {
-  const o = {};
-  let i = 0;
-  while (i + 4 <= s.length) {
-    const t = s.slice(i, i + 2),
-      n = +s.slice(i + 2, i + 4);
-    if (!/^\d{2}$/.test(t) || isNaN(n) || i + 4 + n > s.length) return null;
-    o[t] = s.slice(i + 4, i + 4 + n);
-    i += 4 + n;
-  }
-  return i == s.length ? o : null;
-}
-function crc16(s) {
-  let c = 0xffff;
-  for (let i = 0; i < s.length; i++) {
-    c ^= s.charCodeAt(i) << 8;
-    for (let k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xffff : (c << 1) & 0xffff;
-  }
-  return c.toString(16).toUpperCase().padStart(4, '0');
-}
-// คืน { ref, bank } ถ้าเป็น QR สลิปที่ถูกต้อง (มีเลขอ้างอิง + ค่าตรวจสอบ CRC ตรง) ไม่ใช่คืน null
-function miniQR(txt) {
-  const s = String(txt || '').trim(),
-    top = tlvRead(s);
-  if (!top || !top['00']) return null;
-  if (top['91'] && crc16(s.slice(0, -4)).toUpperCase() != top['91'].toUpperCase()) return null;
-  const sub = tlvRead(top['00']);
-  if (!sub || !sub['02'] || !/^\d{3}$/.test(sub['01'] || '')) return null;
-  return { ref: sub['02'].replace(/[^A-Za-z0-9]/g, ''), bank: sub['01'] };
-}
-let JSQR = null;
-const loadJsQR = () =>
-  JSQR ||
-  (JSQR = new Promise((ok, no) => {
-    if (window.jsQR) return ok(window.jsQR);
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
-    s.integrity = 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx';
-    s.crossOrigin = 'anonymous';
-    s.onload = () => (window.jsQR ? ok(window.jsQR) : no());
-    s.onerror = no;
-    document.head.appendChild(s);
-  }));
-// หา QR ทั้งภาพก่อน ไม่เจอจึงลองขยายครึ่งล่างของภาพ (QR สลิปส่วนใหญ่อยู่มุมล่าง)
-async function readSlipQR(img) {
-  const tries = [
-    [0, 0, 1, 1],
-    [0, 0.45, 1, 0.55],
-    [0.4, 0.5, 0.6, 0.5],
-  ];
-  if ('BarcodeDetector' in window) {
-    try {
-      const d = new BarcodeDetector({ formats: ['qr_code'] }),
-        r = await d.detect(img);
-      for (const x of r) {
-        const q = miniQR(x.rawValue);
-        if (q) return q;
-      }
-    } catch (x) {}
-  }
-  let J;
-  try {
-    J = await loadJsQR();
-  } catch (x) {
-    return null;
-  }
-  for (const [fx, fy, fw, fh] of tries) {
-    const sw = img.width * fw,
-      sh = img.height * fh,
-      k = Math.min(1, 1400 / Math.max(sw, sh)) * (fw < 1 ? 1.6 : 1),
-      c = document.createElement('canvas');
-    c.width = Math.round(sw * Math.min(k, 2));
-    c.height = Math.round(sh * Math.min(k, 2));
-    const g = c.getContext('2d', { willReadFrequently: true });
-    g.drawImage(img, img.width * fx, img.height * fy, sw, sh, 0, 0, c.width, c.height);
-    const r = J(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height, {
-      inversionAttempts: 'attemptBoth',
-    });
-    const q = r && miniQR(r.data);
-    if (q) return q;
-  }
-  return null;
 }
 // แสดงผลการอ่าน QR ใต้กรอบสลิป
 function slQRShow() {

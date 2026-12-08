@@ -2,10 +2,6 @@
    (แยกมาจาก style.css บรรทัด 2685-2913; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
 /* landing: real dashboard preview + phone */
 
-.pvw {
-  max-width: 1010px;
-}
-
 .pv {
   max-width: none;
 }
@@ -45,10 +41,6 @@
 
 .pvd .dg2 {
   grid-template-columns: 1fr 1fr !important;
-}
-
-.pvf {
-  top: 12px;
 }
 
 .ph {

@@ -1,0 +1,1396 @@
+/* 27_premium_themes.css — (ไฟล์ 3/4 ของชุด premium · ต่อจากไฟล์ก่อนหน้า ห้ามสลับลำดับ)
+   ส่วน 37–42: ธีมสี Twilight / Golden Hour การแจ้งเตือน ปุ่มเปลี่ยนภาษาและธีม */
+
+/* ===================== 37) โทนสี "Twilight Mansion" — ดึงสีจากภาพอาคาร =====================
+   แดงอิฐ (ผนังอาคาร) · ครีมอุ่น (ผนังขาว) · ทองอำพัน (แสงไฟ) · ม่วงพลบค่ำ (ท้องฟ้า)
+   กระจกฝ้าอุ่น เบลอนุ่ม ขอบสว่างบาง · ตัวหนังสือคอนทราสต์สูง อ่านง่าย */
+:root {
+  --ac: #9b1b30;
+  --ac2: #741425;
+  --ac3: #bf3048;
+  --acs: #fbeff0;
+  --acs2: #f3dadd;
+  --gd: #b9822d; /* ทองอำพัน */
+  --gd-bg: #fbf2e1;
+  --tx: #21161a;
+  --mu: #6d5f63;
+  --ln: rgba(120, 80, 70, 0.14);
+  --ln2: rgba(120, 80, 70, 0.22);
+  --s-card: rgba(255, 252, 248, 0.72);
+  --s-card-m: rgba(255, 252, 248, 0.97);
+  --s-edge: rgba(255, 255, 255, 0.85);
+  --s-sh: 0 1px 1px rgba(60, 20, 25, 0.04), 0 12px 32px -14px rgba(90, 30, 40, 0.28);
+  --s-in: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  --tw-veil: linear-gradient(
+    180deg,
+    rgba(255, 247, 238, 0.88) 0%,
+    rgba(255, 244, 236, 0.58) 28%,
+    rgba(250, 236, 230, 0.4) 62%,
+    rgba(246, 232, 236, 0.55) 100%
+  );
+  --tw-blur: blur(26px) saturate(170%);
+}
+html[data-theme='dark'] {
+  --ac: #e5485f;
+  --ac2: #b51f38;
+  --ac3: #ff6b80;
+  --acs: rgba(229, 72, 95, 0.12);
+  --acs2: rgba(229, 72, 95, 0.22);
+  --gd: #e8b766;
+  --gd-bg: rgba(232, 183, 102, 0.12);
+  --tx: #f7f1ee;
+  --mu: #b8aaae;
+  --ln: rgba(255, 235, 230, 0.09);
+  --ln2: rgba(255, 235, 230, 0.15);
+  --s-card: rgba(28, 18, 26, 0.6);
+  --s-card-m: rgba(26, 17, 24, 0.95);
+  --s-edge: rgba(255, 230, 225, 0.1);
+  --s-sh: 0 16px 40px -18px rgba(0, 0, 0, 0.85);
+  --s-in: inset 0 1px 0 rgba(255, 240, 235, 0.07);
+  --tw-veil: linear-gradient(
+    180deg,
+    rgba(14, 8, 14, 0.9) 0%,
+    rgba(18, 10, 18, 0.66) 28%,
+    rgba(16, 9, 15, 0.5) 62%,
+    rgba(12, 7, 11, 0.72) 100%
+  );
+}
+
+/* พื้นหลังหน้าในระบบ + เข้าสู่ระบบ: ฟิล์มโทนพลบค่ำอุ่น */
+html:not([data-theme='dark']) .app::before,
+html[data-theme='dark'] .app::before,
+html:not([data-theme='dark']) .au::before,
+html[data-theme='dark'] .au::before {
+  background:
+    var(--tw-veil),
+    var(--hp-bg-d) 50% 60% / cover no-repeat,
+    var(--bg) !important;
+}
+@media (max-width: 734px) {
+  html:not([data-theme='dark']) .app::before,
+  html[data-theme='dark'] .app::before,
+  html:not([data-theme='dark']) .au::before,
+  html[data-theme='dark'] .au::before {
+    background:
+      var(--tw-veil),
+      var(--hp-bg-dm, var(--hp-bg-d)) center 40% / cover no-repeat,
+      var(--bg) !important;
+  }
+}
+
+/* การ์ดกระจกฝ้าอุ่น */
+:where(.app) .cd,
+html[data-theme='dark'] :where(.app) .cd {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 45%), var(--s-card);
+  border: 1px solid var(--s-edge);
+  border-radius: 18px;
+  box-shadow: var(--s-in), var(--s-sh);
+}
+html[data-theme='dark'] :where(.app) .cd {
+  background:
+    linear-gradient(160deg, rgba(255, 220, 230, 0.05), rgba(255, 255, 255, 0) 45%), var(--s-card);
+}
+@media (min-width: 735px) and (hover: hover) {
+  :where(.app) .cd {
+    -webkit-backdrop-filter: var(--tw-blur);
+    backdrop-filter: var(--tw-blur);
+  }
+}
+
+/* เมนูข้าง (คอม): กระจกฝ้า */
+@media (min-width: 735px) {
+  .app .sb {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 252, 248, 0.78),
+      rgba(255, 248, 243, 0.66)
+    ) !important;
+    -webkit-backdrop-filter: var(--tw-blur);
+    backdrop-filter: var(--tw-blur);
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  }
+}
+
+/* แถบบน + เมนูล่างบนมือถือ: เบลอจริง (มีแค่ 2 ชิ้น ไม่หน่วง) */
+@media (max-width: 734px) {
+  .app .top {
+    background: rgba(255, 249, 244, 0.72) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6) !important;
+  }
+  html[data-theme='dark'] .app .top {
+    background: rgba(20, 12, 19, 0.7) !important;
+    border-bottom-color: rgba(255, 230, 225, 0.07) !important;
+  }
+  html[data-theme='dark'] .app .sb {
+    background: rgba(24, 14, 22, 0.78) !important;
+  }
+}
+
+/* ปุ่มหลัก: แดงอิฐไล่เฉด + เงานุ่ม */
+:where(.app, .au, #mo) .b:not(.b2):not(.b3):not(.sm.b2) {
+  background: linear-gradient(180deg, var(--ac3), var(--ac) 55%, var(--ac2)) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 18px -8px color-mix(in srgb, var(--ac) 70%, transparent) !important;
+}
+/* ปุ่มรอง: กระจก */
+:where(.app, .au, #mo) .b.b2 {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid var(--ln2) !important;
+  color: var(--tx) !important;
+}
+html[data-theme='dark'] :where(.app, .au, #mo) .b.b2 {
+  background: rgba(255, 240, 240, 0.06) !important;
+}
+
+/* ตัวเลขเด่น/ยอดเงิน: แดงอิฐเข้ม อ่านชัด */
+.app .cd .big,
+.app .cd b.ac,
+.app .amt .big {
+  color: var(--ac) !important;
+}
+
+/* ป้ายสถานะ "LIVE"/ไฮไลต์เล็ก ใช้ทองอำพัน */
+
+/* หัวข้อหน้าบนภาพ: สีหมึกเข้ม/ขาวนวล + ขอบเรืองบางๆ */
+.app .mn > h2 {
+  color: var(--tx);
+}
+
+/* ช่องกรอก: พื้นทึบ อ่านง่าย ขอบนุ่ม โฟกัสเป็นวงแดงอิฐจาง */
+:where(.app, .au, #mo)
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--ln2);
+}
+html[data-theme='dark']
+  :where(.app, .au, #mo)
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
+  background-color: rgba(255, 240, 240, 0.05);
+}
+:where(.app, .au, #mo) :is(input, select, textarea):focus {
+  border-color: var(--ac3) !important;
+  box-shadow: 0 0 0 1px var(--ac) !important;
+}
+
+/* ป๊อปอัป: กระจกฝ้าหนา + เงาลึก */
+#mo .cd,
+html[data-theme='dark'] #mo .cd {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%),
+    rgba(255, 252, 248, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px -24px rgba(50, 15, 25, 0.5);
+}
+html[data-theme='dark'] #mo .cd {
+  background:
+    linear-gradient(160deg, rgba(255, 220, 230, 0.06), rgba(255, 255, 255, 0) 40%),
+    rgba(26, 16, 24, 0.95);
+  border-color: rgba(255, 230, 225, 0.1);
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.9);
+}
+#mo {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ตาราง: หัวตารางโปร่งอุ่น แถวคั่นบาง */
+.app table th {
+  background-color: rgba(155, 27, 48, 0.05) !important;
+  color: var(--mu);
+}
+html[data-theme='dark'] .app table th {
+  background-color: rgba(255, 220, 230, 0.04) !important;
+}
+.app table td {
+  border-color: var(--ln) !important;
+}
+/* ปรับธีมสว่างให้คมขึ้น: การ์ดทึบขึ้นเล็กน้อย เส้นขอบ/เงาชัดขึ้น ตัวหนังสือรองเข้มขึ้น */
+:root {
+  --s-card: rgba(255, 252, 248, 0.82);
+  --mu: #5f5155;
+}
+html:not([data-theme='dark']) :where(.app) .cd {
+  box-shadow:
+    var(--s-in),
+    0 0 0 1px rgba(120, 60, 60, 0.06),
+    0 14px 34px -16px rgba(90, 30, 40, 0.32);
+}
+/* หน้าเข้าสู่ระบบธีมสว่าง: ฟิล์มบางกว่าหน้าในระบบ ให้เห็นอาคาร + แผงซ้ายเข้มขึ้นให้ตัวหนังสือขาวชัด */
+html:not([data-theme='dark']) .au::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 247, 238, 0.35),
+      rgba(255, 244, 236, 0.2) 50%,
+      rgba(246, 232, 236, 0.35)
+    ),
+    var(--hp-bg-d) 50% 60% / cover no-repeat,
+    var(--bg) !important;
+}
+@media (max-width: 734px) {
+  html:not([data-theme='dark']) .au::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(40, 16, 24, 0.55),
+        rgba(40, 16, 24, 0.25) 30%,
+        rgba(255, 247, 238, 0.3)
+      ),
+      var(--hp-bg-dm, var(--hp-bg-d)) center 40% / cover no-repeat,
+      var(--bg) !important;
+  }
+}
+
+/* ===================== 38) ไม่ใช้เอฟเฟกต์เรืองแสง =====================
+   เอาขอบเรือง/เงาฟุ้งรอบตัวหนังสือและเงาสีของปุ่มออกทั้งหมด ใช้ฟิล์มพื้นหลังช่วยให้อ่านง่ายแทน */
+.app .mn :is(h1, h2, h3, p, small, span, b, .mu),
+html[data-theme='dark'] .app .mn :is(h1, h2, h3, p, small, span, b, .mu),
+.app .top .me,
+.au .al :is(h1, p),
+.apl :is(h1, h2, p, small, span, b) {
+  text-shadow: none !important;
+}
+/* ตัวหนังสือขาวบนภาพ (หน้าต้อนรับ/เข้าสู่ระบบ): เงาแคบคม 1px ไม่ฟุ้ง */
+.apl .ap-hero h1,
+.apl .ap-sec > .ap-in > h2,
+.apl .ap-sub,
+.apl .ap-who > small,
+.apl .ap-note,
+.au .al h1,
+.au .al p {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+/* ปุ่ม: เงาเทาบางแทนเงาสีแดงฟุ้ง */
+:where(.app, .au, #mo, #dg) .b:not(.b2):not(.b3),
+.apl .ap-btn,
+.apl .ap-login {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.12) !important;
+}
+/* ช่องกรอกตอนโฟกัส: เส้นขอบชัด ไม่มีวงฟุ้ง */
+/* ภาพหน้าจอตัวอย่างธีมมืด: เงาดำธรรมดา ไม่เรืองแดง */
+html[data-theme='dark'] .apl .ap-dev .pv {
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* ===================== 39) การแจ้งเตือน =====================
+   แจ้งเตือนสั้น (toast): แคปซูลกระจกฝ้า มีไอคอนตามประเภท เลื่อนลงจากด้านบน แล้วจางหาย
+   กล่องข้อความ/ยืนยัน (#dg): การ์ดกลางจอ ไอคอนวงกลมตามประเภท ปุ่มเต็มความกว้างบนมือถือ */
+.ts,
+html[data-theme='dark'] .ts {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+  bottom: auto !important;
+  transform: translateX(-50%);
+  z-index: 10050 !important;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  width: max-content !important;
+  max-width: min(440px, calc(100vw - 28px)) !important;
+  padding: 10px 18px 10px 12px !important;
+  border-radius: 999px !important;
+  font: 500 14px/1.45 var(--font) !important;
+  color: var(--tx) !important;
+  background: rgba(255, 252, 248, 0.86) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 10px 30px -10px rgba(40, 15, 20, 0.3) !important;
+  animation: tsIn 0.38s cubic-bezier(0.2, 0.9, 0.25, 1.1) both !important;
+  text-align: left !important;
+}
+html[data-theme='dark'] .ts {
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7) !important;
+}
+.ts.out {
+  animation: tsOut 0.3s ease forwards !important;
+}
+.ts::before {
+  display: none !important;
+}
+.ts > i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--ac);
+}
+.ts > i svg {
+  width: 15px;
+  height: 15px;
+}
+.ts[data-k='ok'] > i {
+  background: #16a065;
+}
+.ts[data-k='er'] > i {
+  background: #d13a50;
+}
+.ts[data-k='wa'] > i {
+  background: #d08a1c;
+}
+.ts[data-k='in'] > i {
+  background: #6b5b8f;
+}
+@keyframes tsIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+@keyframes tsOut {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -12px) scale(0.97);
+  }
+}
+@media (max-width: 734px) {
+  .ts {
+    top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+    border-radius: 18px !important;
+  }
+}
+
+/* กล่องข้อความ/ยืนยัน */
+#dg {
+  background: rgba(20, 10, 15, 0.38) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+}
+#dg > .cd,
+html[data-theme='dark'] #dg > .cd {
+  width: min(380px, 100%) !important;
+  max-width: 380px !important;
+  padding: 26px 22px 20px !important;
+  border-radius: 22px !important;
+  text-align: center;
+  background: rgba(255, 252, 248, 0.97) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 30px 70px -24px rgba(40, 10, 20, 0.45) !important;
+  animation: dgIn 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+html[data-theme='dark'] #dg > .cd {
+  background: rgba(30, 19, 28, 0.97) !important;
+  border-color: rgba(255, 230, 225, 0.1) !important;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.9) !important;
+}
+#dg .dgi {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  color: var(--ac);
+  background: var(--acs);
+}
+#dg .dgi svg {
+  width: 26px;
+  height: 26px;
+}
+#dg[data-k='ok'] .dgi {
+  color: #12895a;
+  background: #e6f5ee;
+}
+#dg[data-k='wa'] .dgi {
+  color: #b5730f;
+  background: #fbf0dc;
+}
+#dg[data-k='in'] .dgi {
+  color: #6b5b8f;
+  background: #efeaf7;
+}
+html[data-theme='dark'] #dg[data-k='ok'] .dgi {
+  color: #4fd39a;
+  background: rgba(79, 211, 154, 0.12);
+}
+html[data-theme='dark'] #dg[data-k='wa'] .dgi {
+  color: #f0b453;
+  background: rgba(240, 180, 83, 0.12);
+}
+html[data-theme='dark'] #dg[data-k='in'] .dgi {
+  color: #b9a8e6;
+  background: rgba(185, 168, 230, 0.12);
+}
+#dg > .cd > p {
+  margin: 0 0 20px !important;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--tx);
+}
+#dg > .cd > div {
+  justify-content: center !important;
+  gap: 10px !important;
+}
+#dg > .cd > div .b {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px !important;
+  font-size: 15px;
+}
+@keyframes dgIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* เอาแสงเรืองที่เหลือออก: แถบชี้เมนูที่เลือก, วงรอบรูปโปรไฟล์ */
+.app .sb .nv::before,
+html[data-theme='dark'] .app .sb .nv::before {
+  box-shadow: none !important;
+  filter: none !important;
+}
+.app .top .me,
+.app .top .me .av,
+.app .av,
+html[data-theme='dark'] .app .top .me,
+html[data-theme='dark'] .app .top .me .av,
+html[data-theme='dark'] .app .av {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 1px 3px rgba(0, 0, 0, 0.18) !important;
+  filter: none !important;
+}
+html[data-theme='dark'] .app .top .me .av,
+html[data-theme='dark'] .app .av {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+.app .top .me::before,
+.app .top .me::after {
+  display: none !important;
+}
+html[data-theme='dark'] .app .top .me {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ===================== 40) ปุ่มเปลี่ยนภาษา + เปลี่ยนธีม แบบงาน Botnoi =====================
+   ธีม: ปุ่มกลมโปร่ง ไอคอนเดียว (สว่าง = พระจันทร์ / มืด = พระอาทิตย์) หมุนสลับนุ่มๆ · โฮเวอร์มีพื้นจาง
+   ภาษา: แคปซูลบาง มีตัวเลื่อนสีขาวไหลไปหาภาษาที่เลือก */
+.thm,
+html[data-theme='dark'] .thm,
+.app .top .thm,
+.apl .ap-tools .thm,
+.au .thm {
+  position: relative;
+  display: inline-grid !important;
+  place-items: center;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--mu) !important;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.15s;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.thm:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: var(--tx) !important;
+}
+html[data-theme='dark'] .thm:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+.thm:active {
+  transform: scale(0.92);
+}
+.thm::before,
+.thm::after {
+  display: none !important;
+}
+.thm svg {
+  grid-area: 1 / 1;
+  width: 19px !important;
+  height: 19px !important;
+  display: block !important;
+  opacity: 1;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.3s ease !important;
+}
+/* ธีมสว่าง: แสดงพระจันทร์ (กดเพื่อไปโหมดมืด) */
+html:not([data-theme='dark']) .thm svg:first-of-type {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+html:not([data-theme='dark']) .thm svg:last-of-type {
+  opacity: 1;
+  transform: none;
+}
+/* ธีมมืด: แสดงพระอาทิตย์ (กดเพื่อไปโหมดสว่าง) */
+html[data-theme='dark'] .thm svg:first-of-type {
+  opacity: 1;
+  transform: none;
+}
+html[data-theme='dark'] .thm svg:last-of-type {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+/* บนภาพ (หน้าต้อนรับ/เข้าสู่ระบบ) ไอคอนสีขาว */
+.apl .ap-tools .thm,
+.au .tgl .thm {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+html:not([data-theme='dark']) .apl .ap-tools .thm {
+  color: var(--tx) !important;
+}
+.au .tgl .thm:hover,
+.apl .ap-tools .thm:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* ภาษา: แคปซูลบาง + ตัวเลื่อน */
+.seg,
+html[data-theme='dark'] .seg {
+  position: relative !important;
+  display: inline-grid !important;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0 !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  isolation: isolate;
+}
+html[data-theme='dark'] .seg {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+.seg::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  transition: transform 0.32s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+html[data-theme='dark'] .seg::before {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+.seg:has(> span:nth-child(2).on)::before,
+.seg.to-en::before {
+  transform: translateX(100%);
+}
+.seg.to-th::before {
+  transform: translateX(0) !important;
+}
+.seg::after {
+  display: none !important;
+}
+.seg > span,
+html[data-theme='dark'] .seg > span {
+  position: relative;
+  min-width: 34px;
+  height: 30px;
+  display: grid !important;
+  place-items: center;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--mu) !important;
+  font:
+    600 12.5px/1 Anuphan,
+    var(--font) !important;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.seg > span.on,
+html[data-theme='dark'] .seg > span.on {
+  color: var(--tx) !important;
+}
+.seg.to-en > span:first-child,
+.seg.to-th > span:last-child {
+  color: var(--mu) !important;
+}
+.seg.to-en > span:last-child,
+.seg.to-th > span:first-child {
+  color: var(--tx) !important;
+}
+/* บนภาพ: แคปซูลกระจกขาว */
+.au .tgl .seg,
+html[data-theme='dark'] .au .tgl .seg {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+.au .tgl .seg > span {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+.au .tgl .seg > span.on {
+  color: var(--tx) !important;
+}
+html[data-theme='dark'] .au .tgl .seg > span.on {
+  color: #fff !important;
+}
+/* ระยะห่างระหว่างภาษา/ธีม */
+.tgl {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* ชนะกฎเก่า: ปุ่มภาษาที่เลือกไม่ใช่พื้นแดงแล้ว (ใช้ตัวเลื่อนแทน) · ไอคอนธีมสีเดียวกับตัวหนังสือ */
+html .seg > span.on,
+html[data-theme='dark'] .seg > span.on {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html .thm svg,
+html[data-theme='dark'] .thm svg {
+  color: inherit !important;
+  filter: none !important;
+}
+/* หน้าเข้าสู่ระบบบนมือถือ: ปุ่มภาษา/ธีมอยู่บนภาพส่วนเข้ม → ใช้สีขาว */
+@media (max-width: 734px) {
+  html:not([data-theme='dark']) #app:has(.au) .tgl .seg {
+    background: rgba(255, 255, 255, 0.2) !important;
+  }
+  html:not([data-theme='dark']) #app:has(.au) .tgl .seg > span:not(.on) {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  html:not([data-theme='dark']) #app:has(.au) .tgl .thm {
+    color: #fff !important;
+  }
+}
+
+/* ===================== 41) หัวข้อหน้าต้อนรับ 2 บรรทัดเสมอ (ไทยและอังกฤษ) =====================
+   บรรทัดละข้อความ ห้ามตัดคำ · ขนาดตัวอักษรย่อตามความกว้างจอให้พอดีบรรทัด */
+.apl .ap-hero h1 {
+  white-space: nowrap;
+  font-size: clamp(20px, 6.3vw, 46px) !important;
+}
+html[lang='en'] .apl .ap-hero h1 {
+  font-size: clamp(19px, 6.1vw, 46px) !important;
+}
+
+/* ===================== 42) ธีม "Golden Hour" (สว่าง) / "Twilight" (มืด) — ดึงสีจากภาพอาคาร T&T =====================
+   แนวทางเดียวกับงาน Botnoi: ธีมสว่างกับธีมมืดใช้ "รูปเดียวกัน" แต่ต่างกันที่ฟิล์มและกระจก
+   · ธีมสว่าง (Golden Hour): ฟิล์มครีมอุ่น · กระจกขาวนวล · สีหลักแดงเลือดหมู (ผนังอาคาร) · ทอง (ขอบอาคาร/ไฟ)
+   · ธีมมืด (Twilight): ฟิล์มม่วงคราม (ท้องฟ้าพลบค่ำ) · กระจกเข้มอมม่วง · สีหลักชมพูอิฐสว่าง · ทองแสงไฟ
+   · หน้าต้อนรับ: ส่วนบนเห็นอาคารคมชัด ด้านล่างเป็นภาพเดียวกันแบบนุ่ม (ตัวหนังสือไม่ตีกับป้ายในภาพ)
+   · มือถือ: หน้าในระบบใช้ภาพนุ่มขึ้นเล็กน้อย การ์ดทึบ อ่านง่าย ไม่หน่วง
+   ไม่เปลี่ยนการทำงานใด ๆ — ปรับเฉพาะสีและพื้นผิว */
+:root,
+html:not([data-theme='dark']) {
+  --bg: #f6efe7;
+  --bg2: #efe6dc;
+  --cd: #fffdfa;
+  --tx: #1f1a1c;
+  --mu: #5a5052;
+  --ln: rgba(84, 56, 50, 0.12);
+  --ln2: rgba(84, 56, 50, 0.2);
+  --ac: #b01030; /* แดงคริมสัน เข้มสด */
+  --ac2: #870b24;
+  --ac3: #d0233f;
+  --acs: #fcebee;
+  --acs2: #f8d5db;
+  --gd: #946318; /* ทองขอบอาคาร (อ่านได้บนพื้นขาว) */
+  --gd-tx: #7c5410; /* ทองสำหรับตัวหนังสือบนการ์ดโปร่งแสง (ผ่านเกณฑ์ความชัด) */
+  --gd-bg: #fbf1de;
+  --ok: #1d7a4c;
+  --ok-bg: #e8f5ed;
+  --ok-ln: #cbe6d6;
+  --wa: #8a5900;
+  --wa-bg: #fcf3dc;
+  --wa-ln: #efdcaa;
+  --er: #b3262f;
+  --er-bg: #fcecec;
+  --er-ln: #f3d0d2;
+  --pu: #5a46a6; /* ม่วงท้องฟ้า */
+  --pu-bg: #efecfa;
+  --pu-ln: #dad3f2;
+  --s-card: rgba(255, 253, 250, 0.8);
+  --s-card-m: rgba(255, 253, 250, 0.95);
+  --s-edge: rgba(255, 255, 255, 0.86);
+  --s-in: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --s-sh: 0 1px 2px rgba(60, 30, 25, 0.05), 0 14px 34px -18px rgba(80, 40, 30, 0.3);
+  --tw-blur: blur(24px) saturate(165%);
+  --gh-film: linear-gradient(
+    180deg,
+    rgba(255, 250, 244, 0.84) 0%,
+    rgba(255, 248, 241, 0.6) 30%,
+    rgba(253, 244, 236, 0.46) 64%,
+    rgba(250, 240, 232, 0.6) 100%
+  );
+  --gh-modal: rgba(255, 253, 250, 0.97);
+  --gh-field: rgba(255, 255, 255, 0.94);
+  --gh-th: rgba(176, 16, 48, 0.05);
+  --gh-btn: linear-gradient(180deg, #d42a46, #b01030 55%, #8f0c27);
+  --gh-btn2: rgba(255, 255, 255, 0.8);
+  --gh-nav-on: linear-gradient(90deg, #f8d5db, #fcebee);
+  --gh-nav-on-tx: #a40f2d;
+  --ch-gold: #c4913a;
+  --ch-or: #b9541f;
+  --ch-gr: #b5aba6;
+  --ch-trk: #f1e3e1;
+  --m-film: linear-gradient(
+    180deg,
+    rgba(253, 248, 242, 0.93) 0%,
+    rgba(253, 247, 240, 0.84) 16%,
+    rgba(252, 245, 237, 0.68) 34%,
+    rgba(251, 242, 233, 0.52) 52%,
+    rgba(250, 240, 230, 0.44) 74%,
+    rgba(246, 234, 222, 0.56) 100%
+  );
+  --m-bar: rgba(253, 249, 244, 0.93);
+}
+html[data-theme='dark'] {
+  --bg: #0e0c17;
+  --bg2: #14111f;
+  --cd: #181526;
+  --tx: #f5f1ed;
+  --mu: #b4adbf;
+  --ln: rgba(226, 216, 255, 0.09);
+  --ln2: rgba(226, 216, 255, 0.15);
+  --ac: #ff3b4e; /* แดงสด อ่านชัดบนพื้นเข้ม (ผ่านเกณฑ์ความต่างสี 4.5:1) · ปุ่มยังใช้แดงคริมสันเหมือนธีมสว่าง */
+  --ac2: #b01030;
+  --ac3: #ff6171;
+  --acs: rgba(255, 59, 78, 0.14);
+  --acs2: rgba(255, 59, 78, 0.24);
+  --gd: #f1c26c; /* แสงไฟทอง */
+  --gd-tx: #f1c26c;
+  --gd-bg: rgba(241, 194, 108, 0.12);
+  --ok: #5fd39d;
+  --ok-bg: rgba(95, 211, 157, 0.11);
+  --ok-ln: rgba(95, 211, 157, 0.26);
+  --wa: #f3c565;
+  --wa-bg: rgba(243, 197, 101, 0.11);
+  --wa-ln: rgba(243, 197, 101, 0.26);
+  --er: #ff7d88;
+  --er-bg: rgba(255, 125, 136, 0.11);
+  --er-ln: rgba(255, 125, 136, 0.27);
+  --pu: #b9a8ff;
+  --pu-bg: rgba(185, 168, 255, 0.11);
+  --pu-ln: rgba(185, 168, 255, 0.27);
+  --s-card: rgba(24, 21, 38, 0.6);
+  --s-card-m: rgba(22, 19, 34, 0.95);
+  --s-edge: rgba(226, 216, 255, 0.1);
+  --s-in: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --s-sh: 0 18px 42px -20px rgba(0, 0, 0, 0.85);
+  --tw-blur: blur(26px) saturate(150%);
+  --gh-film: linear-gradient(
+    180deg,
+    rgba(12, 10, 24, 0.9) 0%,
+    rgba(14, 11, 28, 0.74) 30%,
+    rgba(16, 12, 30, 0.62) 64%,
+    rgba(11, 9, 22, 0.8) 100%
+  );
+  --gh-modal: rgba(22, 19, 34, 0.97);
+  --gh-field: rgba(0, 0, 0, 0.26);
+  --gh-th: rgba(226, 216, 255, 0.045);
+  --gh-btn: linear-gradient(180deg, #d42a46, #b01030 55%, #8f0c27);
+  --gh-btn2: rgba(255, 255, 255, 0.07);
+  --gh-nav-on: linear-gradient(90deg, rgba(227, 32, 63, 0.26), rgba(227, 32, 63, 0.09));
+  --gh-nav-on-tx: #ff5068;
+}
+html:has(.app),
+html:has(.au) {
+  background: var(--bg) !important;
+}
+
+/* ---------- พื้นหลังหน้าในระบบ + เข้าสู่ระบบ ---------- */
+/* หน้าเข้าสู่ระบบ: เห็นอาคารชัดกว่าหน้าในระบบ (เป็นหน้าแรกที่ผู้ใช้เห็น) */
+html:not([data-theme='dark']) body .au::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(44, 24, 34, 0.3),
+      rgba(44, 24, 34, 0.12) 45%,
+      rgba(44, 24, 34, 0.4)
+    ),
+    var(--hp-bg-d) 50% 58% / cover no-repeat,
+    var(--bg) !important;
+}
+html[data-theme='dark'] body .au::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 10, 24, 0.78),
+      rgba(14, 11, 28, 0.6) 45%,
+      rgba(11, 9, 22, 0.82)
+    ),
+    var(--hp-bg-d) 50% 58% / cover no-repeat,
+    var(--bg) !important;
+}
+@media (max-width: 734px) {
+  html:not([data-theme='dark']) body .au::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(44, 24, 34, 0.62),
+        rgba(44, 24, 34, 0.3) 34%,
+        rgba(44, 24, 34, 0.42)
+      ),
+      var(--hp-bg-dm, var(--hp-bg-d)) center 40% / cover no-repeat,
+      var(--bg) !important;
+  }
+  html[data-theme='dark'] body .au::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(12, 10, 24, 0.86),
+        rgba(14, 11, 28, 0.66) 40%,
+        rgba(11, 9, 22, 0.84)
+      ),
+      var(--hp-bg-dm, var(--hp-bg-d)) center 40% / cover no-repeat,
+      var(--bg) !important;
+  }
+}
+.au .al,
+html[data-theme='dark'] .au .al {
+  background: linear-gradient(90deg, rgba(30, 16, 26, 0.58), rgba(30, 16, 26, 0.12)) !important;
+}
+html[data-theme='dark'] .au .al {
+  background: linear-gradient(90deg, rgba(10, 8, 22, 0.6), rgba(10, 8, 22, 0.1)) !important;
+}
+
+/* ---------- การ์ดกระจก ---------- */
+:where(.app) .cd,
+html[data-theme='dark'] :where(.app) .cd {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 42%), var(--s-card);
+  border: 1px solid var(--s-edge);
+  box-shadow: var(--s-in), var(--s-sh);
+}
+html[data-theme='dark'] :where(.app) .cd {
+  background:
+    linear-gradient(160deg, rgba(200, 185, 255, 0.06), rgba(255, 255, 255, 0) 42%), var(--s-card);
+}
+html:not([data-theme='dark']) :where(.app) .cd {
+  box-shadow:
+    var(--s-in),
+    0 0 0 1px rgba(110, 60, 50, 0.05),
+    var(--s-sh);
+}
+@media (max-width: 734px) {
+  :where(.app) .cd,
+  html[data-theme='dark'] :where(.app) .cd,
+  .au .cd.gc,
+  html[data-theme='dark'] .au .cd.gc {
+    background: var(--s-card-m) !important;
+  }
+}
+
+/* ---------- เมนูข้าง / แถบบน / เมนูล่าง ---------- */
+@media (min-width: 735px) {
+  .app .sb,
+  html[data-theme='dark'] .app .sb {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 252, 248, 0.8),
+      rgba(255, 249, 243, 0.68)
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  }
+  html[data-theme='dark'] .app .sb {
+    background: linear-gradient(180deg, rgba(22, 19, 36, 0.74), rgba(16, 14, 28, 0.66)) !important;
+    border-color: rgba(226, 216, 255, 0.08) !important;
+  }
+}
+.app .sb .nv.on,
+html[data-theme='dark'] .app .sb .nv.on {
+  background: var(--gh-nav-on) !important;
+  color: var(--gh-nav-on-tx) !important;
+}
+.app .sb .nv.on :is(i, svg, span),
+html[data-theme='dark'] .app .sb .nv.on :is(i, svg, span) {
+  color: var(--gh-nav-on-tx) !important;
+}
+/* "PAYMENT SYSTEM" ใต้โลโก้ เป็นสีทอง */
+.app .sb .logo small.ac,
+.apl .ap-dev .logo small.ac {
+  color: var(--gd) !important;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- ปุ่ม ---------- */
+:where(.app, .au, #mo, #dg) .b:not(.b2):not(.b3):not(.sm.b2) {
+  background: var(--gh-btn) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 16px -8px rgba(60, 20, 30, 0.45) !important;
+}
+html[data-theme='dark'] :where(.app, .au, #mo, #dg) .b:not(.b2):not(.b3):not(.sm.b2) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 16px -8px rgba(0, 0, 0, 0.6) !important;
+}
+:where(.app, .au, #mo, #dg) .b.b2 {
+  background: var(--gh-btn2) !important;
+  border: 1px solid var(--ln2) !important;
+  color: var(--tx) !important;
+}
+
+/* ---------- ช่องกรอก ---------- */
+:where(.app, .au, #mo)
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea),
+html[data-theme='dark']
+  :where(.app, .au, #mo)
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
+  background-color: var(--gh-field);
+  border-color: var(--ln2);
+  color: var(--tx);
+}
+html[data-theme='dark'] :where(.app, .au, #mo) :is(input, textarea)::placeholder {
+  color: rgba(245, 241, 237, 0.42);
+}
+html[data-theme='dark'] :where(.app, .au, #mo) select option {
+  background: #181526;
+  color: #f5f1ed;
+}
+
+/* ---------- ป๊อปอัป ---------- */
+#mo .cd,
+html[data-theme='dark'] #mo .cd {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 40%), var(--gh-modal);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 30px 80px -24px rgba(60, 25, 30, 0.45);
+}
+html[data-theme='dark'] #mo .cd {
+  background:
+    linear-gradient(160deg, rgba(200, 185, 255, 0.07), rgba(255, 255, 255, 0) 40%), var(--gh-modal);
+  border-color: rgba(226, 216, 255, 0.1);
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.9);
+}
+html[data-theme='dark'] #mo {
+  background: rgba(8, 6, 18, 0.55);
+}
+
+/* ---------- ตาราง ---------- */
+.app table th,
+html[data-theme='dark'] .app table th {
+  background-color: var(--gh-th) !important;
+  color: var(--mu);
+}
+
+/* ---------- แจ้งเตือนสั้น (toast) ---------- */
+html[data-theme='dark'] .ts {
+  background: rgba(24, 21, 38, 0.88) !important;
+  border-color: rgba(226, 216, 255, 0.1) !important;
+}
+.ts[data-k='ok'] > i {
+  background: #1d8a55;
+}
+.ts[data-k='er'] > i {
+  background: #c23240;
+}
+.ts[data-k='wa'] > i {
+  background: #c98a1e;
+}
+.ts[data-k='in'] > i {
+  background: #5a46a6;
+}
+
+/* ---------- ตัวเลขเด่น / ไฮไลต์ ---------- */
+.app .live .pl {
+  color: var(--gd) !important;
+  background: var(--gd-bg) !important;
+}
+::selection {
+  background: color-mix(in srgb, var(--ac) 24%, transparent);
+}
+
+/* ===================== หน้าต้อนรับ ===================== */
+.apl {
+  --ap-ac: #b01030;
+  --ap-ac2: #d84a62;
+  /* ฟิล์มส่วนเนื้อหา (บนภาพนุ่ม) */
+  --ap-film: linear-gradient(
+    180deg,
+    rgba(40, 22, 34, 0.52),
+    rgba(40, 22, 34, 0.44) 50%,
+    rgba(40, 22, 34, 0.56)
+  );
+  --ap-glass: rgba(255, 252, 248, 0.74);
+  --ap-glass-solid: rgba(255, 252, 248, 0.93);
+  --ap-glass-ln: rgba(255, 255, 255, 0.7);
+  --ap-glass-sh: 0 12px 36px -12px rgba(40, 15, 20, 0.28);
+  --ap-tx: #1f1a1c;
+  --ap-mu: #4f4648;
+}
+html[data-theme='dark'] .apl {
+  --ap-ac: #ec2a48;
+  --ap-ac2: #ff6a80;
+  --ap-film: linear-gradient(
+    180deg,
+    rgba(12, 10, 26, 0.74),
+    rgba(14, 11, 28, 0.64) 50%,
+    rgba(10, 8, 22, 0.8)
+  );
+  --ap-glass: rgba(24, 21, 38, 0.56);
+  --ap-glass-solid: rgba(24, 21, 38, 0.9);
+  --ap-glass-ln: rgba(226, 216, 255, 0.12);
+  --ap-glass-sh: 0 12px 40px -12px rgba(0, 0, 0, 0.6);
+  --ap-tx: #f5f1ed;
+  --ap-mu: #c4bdcf;
+}
+html:has(.apl),
+html[data-theme='dark']:has(.apl) {
+  background: #1b1018 !important;
+}
+html[data-theme='dark']:has(.apl) {
+  background: #0c0a17 !important;
+}
+.apl .ap-hero {
+  position: relative;
+  isolation: isolate;
+}
+/* หัวข้อบรรทัดที่สอง: ไล่สีแสงพระอาทิตย์ตก (ทอง → พีช) */
+.apl .ap-hero h1 em,
+html[data-theme='dark'] .apl .ap-hero h1 em {
+  background: linear-gradient(90deg, #ffd58f, #ffb59c 55%, #ff9fae);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: none;
+}
+/* แถบเมนูบน + ท้ายหน้า */
+.apl .ap-nav,
+.apl .ap-foot {
+  background: rgba(255, 251, 246, 0.74);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+html[data-theme='dark'] .apl .ap-nav,
+html[data-theme='dark'] .apl .ap-foot {
+  background: rgba(16, 14, 28, 0.62);
+  border-color: rgba(226, 216, 255, 0.08);
+}
+/* ปุ่มหลักหน้าต้อนรับ */
+.apl .ap-btn,
+.apl .ap-login {
+  background: linear-gradient(180deg, #d42a46, #b01030 60%, #8f0c27) !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 20px -10px rgba(30, 10, 15, 0.6) !important;
+}
+html[data-theme='dark'] .apl .ap-btn,
+html[data-theme='dark'] .apl .ap-login {
+  background: linear-gradient(180deg, #d42a46, #b01030 60%, #8f0c27) !important;
+}
+/* ตัวเลขเด่น/ไอคอนในการ์ด */
+.apl .ap-st b {
+  color: var(--ap-ac);
+}
+.apl .ap-tile i {
+  color: var(--ap-ac);
+}
+/* ภาพหน้าจอระบบในหน้าต้อนรับ: วอลเปเปอร์ย่อส่วนแบบเดียวกับหน้าในระบบจริง */
+.apl .ap-dev .pvx {
+  background:
+    var(--gh-film),
+    var(--hp-bg-d, none) 50% 58% / cover no-repeat,
+    var(--bg) !important;
+}
+html[data-theme='dark'] .apl .ap-dev .pvx {
+  background:
+    var(--gh-film),
+    var(--hp-bg-d, none) 50% 58% / cover no-repeat,
+    var(--bg) !important;
+}
+
+/* หน้าเข้าสู่ระบบ: แผงฟอร์มยังโปร่งเห็นอาคาร แต่เป็นครีมอุ่น (ไม่อมชมพู) / ม่วงคราม */
+@media (min-width: 735px) {
+  .au .cd.gc {
+    background: rgba(255, 251, 246, 0.8) !important;
+  }
+  html[data-theme='dark'] .au .cd.gc {
+    background: rgba(14, 12, 26, 0.58) !important;
+  }
+}
+@media (min-width: 735px) and (hover: hover) and (pointer: fine) {
+  .au .cd.gc {
+    -webkit-backdrop-filter: blur(18px) saturate(115%);
+    backdrop-filter: blur(18px) saturate(115%);
+  }
+}
+@media (max-width: 734px) {
+  .au .cd.gc {
+    background: rgba(255, 252, 248, 0.95) !important;
+  }
+  html[data-theme='dark'] .au .cd.gc {
+    background: rgba(16, 14, 28, 0.92) !important;
+  }
+}
+
+/* ---------- สีของกราฟ/ตัวเลขที่ระบบใส่มากับหน้า (สีชุดเดิม) → ใช้สีชุดใหม่ตามธีม ---------- */
+html[data-theme='dark'] {
+  --ch-gold: #f1c26c;
+  --ch-or: #f4a46a;
+  --ch-gr: #6f6782;
+  --ch-trk: rgba(227, 32, 63, 0.18);
+}
+:where(.app, #mo) :is([style*='color:#dc2626'], [style*='color:#ef4444']) {
+  color: var(--ac) !important;
+}
+:where(.app, #mo) :is([style*='color:#b91c1c'], [style*='color:#fb7185']) {
+  color: var(--er) !important;
+}
+:where(.app, #mo) [style*='color:#f59e0b'] {
+  color: var(--gd-tx, var(--gd)) !important; /* ตัวหนังสือสีทอง: เข้มกว่าเส้น/พื้น ให้อ่านชัด */
+}
+:where(.app, #mo) [style*='color:#ea580c'] {
+  color: var(--ch-or) !important;
+}
+:where(.app, #mo) [style*='color:#9ca3af'] {
+  color: var(--mu) !important;
+}
+:where(.app, #mo) :is([style*='background:#dc2626'], [style*='background:#ef4444']) {
+  background: var(--ac) !important;
+}
+:where(.app, #mo) [style*='background:#b91c1c'] {
+  background: var(--er) !important;
+}
+:where(.app, #mo) [style*='background:#f59e0b'] {
+  background: var(--ch-gold) !important;
+}
+:where(.app, #mo) [style*='background:#ea580c'] {
+  background: var(--ch-or) !important;
+}
+:where(.app, #mo) [style*='background:#9ca3af'] {
+  background: var(--ch-gr) !important;
+}
+:where(.app, #mo) [style*='border-color:#f59e0b'] {
+  border-color: var(--wa-ln) !important;
+}
+html svg :is([stroke='#dc2626'], [stroke='#ef4444']) {
+  stroke: var(--ac) !important;
+}
+html svg :is(circle, path)[fill='#dc2626'] {
+  fill: var(--ac) !important;
+}
+html svg stop[stop-color='#dc2626'] {
+  stop-color: var(--ac) !important;
+}
+html svg [stroke='#f59e0b'] {
+  stroke: var(--ch-gold) !important;
+}
+html svg :is(circle, path)[fill='#f59e0b'] {
+  fill: var(--ch-gold) !important;
+}
+html svg stop[stop-color='#f59e0b'] {
+  stop-color: var(--ch-gold) !important;
+}
+html svg [stroke='#ea580c'] {
+  stroke: var(--ch-or) !important;
+}
+html svg [stroke='#b91c1c'] {
+  stroke: var(--er) !important;
+}
+html svg [stroke='#9ca3af'] {
+  stroke: var(--ch-gr) !important;
+}
+html svg circle[stroke='#fee2e2'] {
+  stroke: var(--ch-trk) !important;
+}
+html svg line[stroke='#f3dcdc'] {
+  stroke: var(--ln2) !important;
+}
+html svg text[fill='#1f2937'] {
+  fill: var(--tx) !important;
+}
+html svg text:is([fill='#6b7280'], [fill='#9ca3af']) {
+  fill: var(--mu) !important;
+}
+html[data-theme='dark'] svg circle[fill='#fff'] {
+  fill: var(--cd) !important;
+}
+
+/* ---------- ชิ้นส่วนเล็ก ๆ ที่ยังเป็นสีแดง/น้ำตาลชุดเดิม ---------- */
+.tabs .on,
+html[data-theme='dark'] .tabs .on {
+  color: var(--ac) !important;
+  border-color: var(--ac) !important;
+}
+.dy,
+html[data-theme='dark'] .dy {
+  color: var(--ac);
+  background: var(--acs);
+  border-color: var(--acs2);
+}
+.sq .hot,
+html[data-theme='dark'] .sq .hot {
+  background: var(--er-bg) !important;
+}
+.sq .hot :is(small, .k),
+html[data-theme='dark'] .sq .hot :is(small, .k) {
+  color: var(--er) !important;
+}
+.live,
+html[data-theme='dark'] .live {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--ac) 7%, transparent), transparent 62%),
+    var(--s-card) !important;
+}
+.mt3 > div {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--ln);
+}
+.mt3 > div b {
+  color: var(--ac);
+}
+html[data-theme='dark'] :is(.mt3 > div, .po, .pt2 > div, .hch span, .rc2, .tg, .ln2) {
+  background: rgba(226, 216, 255, 0.05);
+  border-color: var(--ln);
+}
+html[data-theme='dark'] .rm {
+  background: rgba(226, 216, 255, 0.04);
+}
+.rm.o,
+html[data-theme='dark'] .rm.o {
+  background: var(--acs);
+  border-color: var(--acs2);
+  color: var(--ac);
+}
+.rm.m,
+html[data-theme='dark'] .rm.m {
+  background: var(--wa-bg);
+  border-color: var(--wa-ln);
+  color: var(--wa);
+}
+.pchip,
+html[data-theme='dark'] .pchip {
+  background: var(--acs);
+  border-color: var(--acs2);
+  color: var(--ac);
+}
+.ib,
+html[data-theme='dark'] .ib {
+  background: var(--acs);
+  border-color: var(--acs2);
+  color: var(--ac);
+}
+.au .dm {
+  border-color: var(--acs2);
+}
+.tl3,
+html[data-theme='dark'] .tl3 {
+  background: var(--wa-bg);
+  border-color: var(--wa-ln);
+}
+.tl3 .k,
+.tl3 .k small {
+  color: var(--wa) !important;
+}
+.tl4,
+html[data-theme='dark'] .tl4 {
+  background: var(--er-bg);
+  border-color: var(--er-ln);
+}
+.tl4 .k {
+  color: var(--er) !important;
+}
+.s4c .cd[style*='#fff1f1'],
+html[data-theme='dark'] .s4c .cd[style*='#fff1f1'] {
+  background: linear-gradient(var(--acs), var(--acs)), var(--s-card) !important;
+}
+html[data-theme='dark'] .pb i,
+.pb i {
+  background: linear-gradient(90deg, var(--ac3), var(--ac2)) !important;
+}
+html[data-theme='dark'] .pb i {
+  background: linear-gradient(90deg, var(--ac), var(--ac2)) !important;
+}
+html[data-theme='dark'] .av,
+html[data-theme='dark'] .app .av {
+  background: linear-gradient(140deg, #d65a6c, #a8344a) !important;
+}
+html[data-theme='dark'] tr:hover td {
+  background: rgba(226, 216, 255, 0.05) !important;
+}
+html[data-theme='dark'] .mm:hover,
+html[data-theme='dark'] .mdd button:hover {
+  background: var(--acs);
+}
+html[data-theme='dark'] .mdd button:hover {
+  color: var(--ac);
+}
+.ci {
+  color: var(--ac);
+}
+html[data-theme='dark'] .ci {
+  color: var(--ac3);
+}
+/* LINE: หัวกล่องคงสีแบรนด์ แต่ตัวหนังสือสีเขียวบนพื้นขาวเข้มขึ้นให้อ่านง่าย */
+html:not([data-theme='dark']) .lid {
+  color: #057a38 !important;
+}
+
+/* ---------- ตัวหนังสือรองที่เล็ก/จาง → เข้มขึ้นเล็กน้อย ---------- */
+.seg span:not(.on),
+html[data-theme='dark'] .seg span:not(.on) {
+  color: var(--mu) !important;
+}
+.apl .ap-nav .seg span:not(.on) {
+  color: var(--ap-mu) !important;
+}
+@media (max-width: 734px) {
+  .app .sb .nv:not(.on) :is(span, i, svg) {
+    color: var(--mu) !important;
+  }
+}
+.apl :is(.ap-note, .ap-who > small) {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+:where(.app, #mo)
+  :is([style*='color:#15803d'], [style*='color:#16a34a'], [style*='color:#166534']) {
+  color: var(--ok) !important;
+}
+:where(.app, #mo) :is([style*='color:#a16207'], [style*='color:#b45309']) {
+  color: var(--wa) !important;
+}

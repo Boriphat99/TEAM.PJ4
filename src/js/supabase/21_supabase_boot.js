@@ -1,5 +1,4 @@
-/* 19_supabase_boot.js — Supabase: เริ่มต้น เข้าสู่ระบบ รีเซ็ต
-   (แยกมาจาก script.js บรรทัด 1293-1320; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 21_supabase_boot.js — Supabase: เริ่มต้น เข้าสู่ระบบ รีเซ็ต */
 // ===================== Supabase mode (ใช้เมื่อกรอก URL + anon key ที่ด้านบนไฟล์) =====================
 const SBX = {
     cl: null,
@@ -119,7 +118,7 @@ async function sbExpired() {
 }
 async function sbBoot() {
   await sbInit();
-  // ไม่ได้ใช้งานเกินเวลาที่กำหนดตั้งแต่ครั้งก่อน: ออกจากระบบก่อนเปิดหน้า (32_idle_timeout.js)
+  // ไม่ได้ใช้งานเกินเวลาที่กำหนดตั้งแต่ครั้งก่อน: ออกจากระบบก่อนเปิดหน้า (36_idle_timeout.js)
   if (typeof idleBoot == 'function') await idleBoot();
   pubLoad(true);
   pubInfoLoad();

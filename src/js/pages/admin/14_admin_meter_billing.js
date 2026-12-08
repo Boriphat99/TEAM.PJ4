@@ -1,5 +1,4 @@
-/* 14_admin_meter_billing.js — ผู้ดูแล: จดมิเตอร์ ล็อกรอบบิล ออกบิล
-   (แยกมาจาก script.js บรรทัด 1083-1095; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 14_admin_meter_billing.js — ผู้ดูแล: จดมิเตอร์ ล็อกรอบบิล ออกบิล */
 function pall() {
   const c = pcur(),
     pv = padd(c, -1),

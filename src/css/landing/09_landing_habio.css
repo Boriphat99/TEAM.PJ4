@@ -2,11 +2,6 @@
    (แยกมาจาก style.css บรรทัด 1975-2381; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
 /* ===== Landing (Habio-style) ===== */
 
-.hl a.on,
-.hl a:hover {
-  color: #dc2626;
-}
-
 .hr {
   display: flex;
   gap: 12px;
@@ -67,11 +62,7 @@
   font-weight: 600;
   box-shadow: 0 8px 20px #0001;
   color: #374151;
-}
-
-.fxc:hover {
-  transform: translateY(-4px);
-  border-color: #f87171;
+  top: 12px;
 }
 
 @media (max-width: 700px) {

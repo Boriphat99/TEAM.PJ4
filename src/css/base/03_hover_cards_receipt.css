@@ -20,18 +20,9 @@ select:focus {
   box-shadow: 0 0 0 3px #54e8ff22;
 }
 
-.cd {
-  box-shadow: 0 10px 30px #00000040;
-  transition: border-color 0.2s;
-}
-
 .g4 .cd:hover,
 .rm:hover {
   border-color: #22778a;
-}
-
-.rm {
-  transition: 0.15s;
 }
 
 .rm:hover {
@@ -46,12 +37,9 @@ select:focus {
   background: #0d1a2c;
 }
 
-.nv.on {
-  box-shadow: inset 3px 0 0 var(--ac);
-}
-
 tr:hover td {
   background: #0e1a30;
+  background: #fff5f5;
 }
 
 .pl:before {
@@ -74,6 +62,8 @@ tr:hover td {
   display: grid;
   place-items: center;
   font-weight: 700;
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
 }
 
 .pb {
@@ -87,16 +77,7 @@ tr:hover td {
 .pb i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #54e8ff, #38bdf8);
   border-radius: 9px;
-}
-
-#mo {
-  backdrop-filter: blur(4px);
-}
-
-#mo .cd {
-  animation: pop 0.2s ease;
 }
 
 .mh {
@@ -146,12 +127,6 @@ tr:hover td {
   text-align: center;
 }
 
-.qr {
-  box-shadow:
-    0 0 0 6px #54e8ff22,
-    0 10px 40px #54e8ff33;
-}
-
 .note {
   background: #2a2410;
   border: 1px solid #713f12;
@@ -181,8 +156,6 @@ tr:hover td {
   border-radius: 50%;
   display: inline-grid;
   place-items: center;
-  background: linear-gradient(135deg, #6af0ff, #3b82f6);
-  color: #04121c;
   font-weight: 700;
   overflow: hidden;
   flex: none;

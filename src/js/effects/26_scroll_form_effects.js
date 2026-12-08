@@ -1,5 +1,4 @@
-/* 24_v2_runtime.js — V2 runtime เอฟเฟกต์เสริมฝั่งหน้าเว็บ
-   (แยกมาจาก script.js บรรทัด 1580-1625; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 26_scroll_form_effects.js — V2 runtime เอฟเฟกต์เสริมฝั่งหน้าเว็บ */
 /* ===== V2 runtime (เอฟเฟกต์เสริมฝั่งหน้าเว็บ) — ห่อ try/catch ถ้าขัดข้องหน้าเว็บยังทำงานตามเดิม ===== */
 (function () {
   try {
@@ -299,7 +298,6 @@
         mn.appendChild(scr);
         box.scrollTop = 0;
         const pvd = box.querySelector('.pvd'),
-          f = pvd.getBoundingClientRect().height / Math.max(1, pvd.offsetHeight) || 0.85, // ภาพย่อด้วย zoom
           z = parseFloat(getComputedStyle(pvd).zoom) || 1,
           seen = box.clientHeight / z - scr.offsetTop, // ความสูงที่มองเห็นของเนื้อหา (หน่วยในภาพ)
           d = Math.max(0, scr.offsetHeight - seen + 24);

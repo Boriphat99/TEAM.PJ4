@@ -1,5 +1,4 @@
-/* 03_i18n_dictionary.js — พจนานุกรมแปลภาษา ไทย/อังกฤษ (ขนาดใหญ่)
-   (แยกมาจาก script.js บรรทัด 12-656; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 03_i18n_dictionary.js — พจนานุกรมแปลภาษา ไทย/อังกฤษ (ขนาดใหญ่) */
 const LOCF = () => (LANG == 'en' ? 'en-GB' : 'th-TH'),
   ENm = `เลขมิเตอร์ต้องเป็นจำนวนเต็ม ไม่ติดลบ|Meter reading must be a whole number, not negative
 : เลขมิเตอร์ต้องเป็นจำนวนเต็ม|: meter reading must be a whole number
@@ -44,7 +43,6 @@ QR ตัวอย่าง|Sample QR
 อยากดูหน้าตาระบบก่อน? ไม่ต้องมีบัญชี|Want to look around first? No account needed
 ดูตัวอย่างระบบ (ข้อมูลสมมติ)|Preview the system (sample data)
 โหมดตัวอย่างระบบ|System preview mode
-ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ไม่ใช่ข้อมูลจริง · เลือกมุมมองที่อยากดู|All data here is made up, not real · pick a view
 ออกจากโหมดตัวอย่าง|Leave preview
 โหมดตัวอย่าง|Preview
 ข้อมูลสมมติ|sample data
@@ -221,14 +219,11 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 กลับ|Back
 กลุ่มผู้ใช้งาน เจ้าของ · ผู้ดูแล · ผู้เช่า|user groups: owner · admin · tenant
 กลุ่ม|groups
-การดำเนินการด่วน|Quick actions
 กลุ่มผู้ใช้งาน|user groups
 บันทึกรูป QR|Save QR image
 จ่ายจากมือถือเครื่องนี้: บันทึกรูป QR แล้วเปิดแอปธนาคาร เลือกสแกนจากรูปในเครื่อง|Paying on this phone? Save the QR image, then open your banking app and scan it from your photos
 ✓ บันทึกรูป QR แล้ว|✓ QR image saved
 เรื่องที่ผู้เช่าถามกันบ่อย กดที่คำถามเพื่อดูคำตอบ|Common questions from tenants. Tap a question to see the answer
-ยังมีคำถามอยู่?|Still have questions?
-ถามผู้ดูแลหอพักได้โดยตรง ตอบเรื่องห้องพัก บิล และการใช้งานระบบ|Ask the dorm admin directly about rooms, bills or using the system
 มีบัญชีแล้ว?|Have an account?
 เข้าสู่ระบบเพื่อดูบิลและจ่ายค่าห้อง|Sign in to view bills and pay rent
 มีคำถาม? ดูคำถามที่พบบ่อย|Questions? See the FAQ
@@ -254,8 +249,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 กด “ลืมรหัสผ่าน” ที่หน้าเข้าสู่ระบบ ระบบจะส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล หรือติดต่อผู้ดูแลหอพัก|Tap “Forgot password” on the sign-in page to get a reset link by email, or contact the dorm admin
 รับแจ้งเตือนทาง LINE ได้ไหม|Can I get LINE notifications?
 ได้ หลังเข้าสู่ระบบไปที่เมนู LINE แล้วเชื่อมบัญชี จะได้รับแจ้งบิลใหม่ เตือนก่อนครบกำหนด และใบเสร็จ|Yes. After signing in, open the LINE menu and link your account to get new bills, due-date reminders and receipts
-พร้อมใช้งานแล้ว|Ready when you are
-เข้าสู่ระบบด้วยบัญชีที่ได้รับจากผู้ดูแลหอพัก ดูบิลและจ่ายค่าห้องได้ทันที|Sign in with the account from your dorm admin to view bills and pay rent right away
 ติดต่อหอพัก|Contact the dorm
 การเข้าสู่ระบบหมดอายุ หรือมีการออกจากระบบจากเครื่องอื่น|Your session has ended, or you were signed out on another device
 กรุณาเข้าสู่ระบบใหม่|Please sign in again
@@ -292,20 +285,10 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 เมนูที่ใช้บ่อย|Common tasks
 ติดต่อหอพักได้ทางโทรศัพท์หรือ LINE|Contact the dorm by phone or LINE
 แจ้งปัญหาหรือสอบถามผู้ดูแลได้ที่นี่ ผู้ดูแลจะตอบกลับในหน้านี้|Report a problem or ask the admin here. Replies appear on this page
-เก็บค่าเช่า ค่าไฟ และออกใบเสร็จผ่านหน้าเว็บ|Collect rent and electricity and issue receipts on the web
-ดูบิลออนไลน์|Bills online
-ตัวเลขของหอพัก|The dorm in numbers
-ระบบทำอะไรได้บ้าง|What the system does
-ผู้เช่าชำระเงินอย่างไร|How tenants pay
-ดูบิลและชำระค่าหอ|View bills and pay rent
 สถิติ|Statistics
-ทางลัด|Shortcuts
 ตั้งค่าหอพัก|Dorm settings
-เบอร์โทรและ LINE ของหอพัก|Dorm phone and LINE
-ส่งเรื่องถึงผู้ดูแล คำตอบจะขึ้นในหน้านี้|Send a request to the admin. Replies appear on this page
 ส่งคำขอแล้ว|Request sent
 เลือกเหตุผล|Select a reason
-การแสดงผล|Display
 กำลังดำเนินการ|In progress
 กำลังสร้างรูปใบเสร็จ|Creating receipt image
 ของเดือนถัดไป มีค่าปรับวันละ|of next month; late fee per day:
@@ -321,7 +304,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ข้อมูลส่วนตัว|Personal information
 ครบกำหนดวันที่|Due on day
 ครบกำหนด|Due
-ครบทุกขั้นตอนการเก็บค่าหอพัก|Every step of dorm fee collection
 ครอปรูปโปรไฟล์|Crop profile photo
 ครอปรูปได้ก่อนบันทึก|crop before saving
 ครั้งต่อไปให้เข้าสู่ระบบด้วยรหัสผ่านใหม่|Next time, sign in with your new password
@@ -363,7 +345,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 จ่ายตรงเวลา|Paid on time
 ชั้น|Floor
 ชาย|Male
-ชำระเงินง่ายใน|Pay easily in
 ชำระเงินผ่าน|Pay via
 ชำระเงินแล้ว|Payment received
 ชำระเงิน|Payment
@@ -377,7 +358,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ชื่อหอพัก (บนเอกสาร)|Dorm name (on documents)
 ช่วงเวลา|Period
 ช่วยเหลือ|Help
-ช่องทางการชำระเงิน|Payment channels
 ช่องทางการติดต่อ|Contact channels
 ช้าเฉลี่ย|Avg. late
 ซูม|Zoom
@@ -388,21 +368,18 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ดูห้อง|View room
 ดูและแก้ไขข้อมูลส่วนตัว|View and edit your personal information
 ดูใบแจ้งหนี้ของห้องคุณ|View your room's invoice
-ดูใบแจ้งหนี้ / ชำระเงิน|View invoice / pay
 ดูใบแจ้งหนี้|View invoice
 ด้วยแอปธนาคาร|with your banking app
 ตกลง|OK
 ตรวจสอบสลิป อนุมัติ/ปฏิเสธ และรับเงินสด|Review slips, approve/reject and receive cash
 ตรวจสอบสลิป|Review slips
 ตัวเลขอ้างอิงจากการตั้งค่าของหอพัก|Figures based on the dorm's settings
-ตั้งค่าทรัพย์สิน|Property settings
 ตั้งค่าระบบ|System settings
 ตั้งค่าแล้ว|Configured
 ตั้งค่า|Settings
 ตั้งรหัสผ่านใหม่สำเร็จ กรุณาเข้าสู่ระบบ|New password set. Please sign in
 ตั้งรหัสผ่านใหม่|Set new password
 ตามยอดสุทธิของใบแจ้งหนี้อัตโนมัติ|QR is generated automatically from the invoice total
-ติดต่อเราผ่านช่องทางที่คุณสะดวก|Contact us through your preferred channel
 ต่อรูป|per image
 ต่อไป|Next
 ต้องการออกบิลต่อหรือไม่|Do you want to continue issuing invoices?
@@ -479,7 +456,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 พิมพ์ข้อความตอบกลับ|Type a reply
 ส่งคำตอบแล้ว|Reply sent
 ส่งคำตอบ|Send reply
-คำขอจากผู้ใช้ (ช่วยเหลือผู้ส่งคำขอ)|Requests from users (help the senders)
 /เดือน|/month
 / เดือน|/ month
 /หน่วย|/unit
@@ -504,7 +480,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 มีผู้เช่า|Occupied
 ยกเลิก|Cancel
 ยอดขึ้นอัตโนมัติ|amount filled automatically
-ยอดชำระทั้งสิ้น|Total paid
 ยอดที่ชำระแล้วเทียบกับยอดรวมสูงสุดของเดือน|Paid amount vs. the month's highest total
 ยอดที่ชำระ|Amount paid
 ยอดที่ต้องชำระ|Amount due
@@ -531,7 +506,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ยังไม่ได้กรอกเลขมิเตอร์ใหม่|New meter reading not entered
 ยังไม่ได้จัดห้อง|Not assigned to a room
 ยังไม่ได้ตั้งค่า|Not set
-ยินดีต้อนรับกลับ|Welcome back
 ยินดีต้อนรับสู่|Welcome to
 ยืนยันตัวตนด้วยอีเมลและเบอร์โทรที่ลงทะเบียนไว้ แล้วตั้งรหัสผ่านใหม่|Verify with your registered email and phone, then set a new password
 ยืนยันย้ายออก|Confirm move-out
@@ -666,7 +640,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 วันเริ่มสัญญา|Contract start date
 วัน|days
 วิธีชำระ|Payment method
-วิเคราะห์เชิงลึก|Insights
 ว่าง|Vacant
 ศูนย์ช่วยเหลือ|Help center
 สถานะผู้เช่า|Tenant status
@@ -690,7 +663,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 สแกน|Scan
 สว่าง|Light
 ส่งคำขอช่วยเหลือ|Send help request
-ส่งคำขอแล้ว เราจะตอบกลับโดยเร็วที่สุด|Request sent. We will reply as soon as possible
 ส่งคำขอใหม่|New request
 ส่งคำขอ|Send request
 ส่งออกแล้ว|Exported
@@ -779,7 +751,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 เพิ่มเพื่อนใน|Add friend on
 เพื่อย้ายผู้เช่าออกพร้อมเปลี่ยนสถานะห้อง|to move the tenant out and change the room status
 เพื่อเพิ่มเพื่อน|to add friend
-เราจะตอบกลับโดยเร็วที่สุด|we will reply as soon as possible
 เริ่มสัญญา|Start
 เรียกเก็บ|Billing
 เรื่อง|Subject
@@ -818,8 +789,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 แนบรูปภาพ|Attach images
 แนบสลิปโอนเงิน|Attach transfer slip
 แนบได้สูงสุด|Up to
-แนวโน้มรายรับ|Revenue trend
-แบบออนไลน์เรียลไทม์|Online, real-time
 แมนชั่น|Mansion
 และแนบสลิป|and attach the slip
 แล้ว|already
@@ -874,10 +843,7 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 โหมดกลางคืน|Night mode
 ตัว|chars
 บัญชี|Account
-ทุกอย่างของหอพัก|Everything for your dorm
-ในหน้าจอเดียว|on one screen
-ดูฟีเจอร์ ›|See features ›
-เก็บค่าเช่า ค่าไฟ และออกใบเสร็จ ครบในที่เดียว|Rent, electricity and receipts, all in one place`
+ดูฟีเจอร์ ›|See features ›`
     .split('\n')
     .map(l => l.split('|'))
     .filter(x => x.length == 2 && x[0])

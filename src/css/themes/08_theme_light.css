@@ -45,10 +45,6 @@ h2 {
   color: #dc2626;
 }
 
-.b.gr {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-}
-
 input,
 select {
   background: #fff;
@@ -144,15 +140,6 @@ select:focus {
   border-color: #e5e7eb !important;
 }
 
-tr:hover td {
-  background: #fff5f5;
-}
-
-.ci {
-  background: #fef2f2 !important;
-  color: #dc2626 !important;
-}
-
 .big,
 .ac {
   color: #dc2626;
@@ -188,28 +175,11 @@ tr:hover td {
   background: #fee2e2;
 }
 
-.pb i {
-  background: linear-gradient(90deg, #f87171, #dc2626);
-}
-
-.qr {
-  box-shadow:
-    0 0 0 6px #dc262618,
-    0 10px 30px #dc262622;
-}
-
-#mo,
-#dg {
-  background: #1f293773;
-}
-
 #mo .cd {
   background: #fff;
 }
 
 .av {
-  background: linear-gradient(135deg, #f87171, #dc2626);
-  color: #fff;
   box-shadow: 0 0 0 2px #fecaca;
 }
 
@@ -323,10 +293,6 @@ tr:hover td {
   justify-content: center;
   padding: 56px 12%;
   animation: none;
-}
-
-.gc:before {
-  display: none;
 }
 
 @media (max-width: 734px) {

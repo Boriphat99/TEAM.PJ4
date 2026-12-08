@@ -1,5 +1,4 @@
-/* 10_pages_public_auth.js — หน้าต้อนรับ เข้าสู่ระบบ ลืมรหัสผ่าน ออกจากระบบ
-   (แยกมาจาก script.js บรรทัด 900-951; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 10_pages_public_auth.js — หน้าต้อนรับ เข้าสู่ระบบ ลืมรหัสผ่าน ออกจากระบบ */
 // ---- public pages ----
 const bgL = c =>
   `<div class="bgL"><div class="orb px" style="--k:40;left:-8%;top:-10%;width:520px;height:520px"><i style="background:radial-gradient(circle,#0e7490cc,transparent 65%)"></i></div><div class="orb px" style="--k:-30;right:-10%;top:20%;width:620px;height:620px"><i style="background:radial-gradient(circle,#3730a3cc,transparent 65%);animation-delay:-4s"></i></div><div class="orb px" style="--k:20;left:30%;bottom:-20%;width:480px;height:480px"><i style="background:radial-gradient(circle,#0891b266,transparent 65%);animation-delay:-8s"></i></div><div class="g3"></div>${c ? '<canvas id="pc"></canvas>' : ''}</div>`;

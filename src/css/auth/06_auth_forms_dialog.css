@@ -59,6 +59,7 @@
     linear-gradient(#000 0 0);
   animation: bs 6s linear infinite;
   pointer-events: none;
+  display: none;
 }
 
 .ah {
@@ -172,12 +173,8 @@
 #dg {
   position: fixed;
   inset: 0;
-  background: #000b;
   display: none;
-  align-items: center;
-  justify-content: center;
   z-index: 80;
-  padding: 16px;
   backdrop-filter: blur(4px);
 }
 
@@ -200,6 +197,8 @@
   background: linear-gradient(135deg, #22c55e, #16a34a);
   color: #fff;
   box-shadow: 0 6px 20px #16a34a40;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  --bs: #16a34a40;
 }
 
 .doc td,
@@ -207,9 +206,5 @@
   padding: 0;
   border: 0;
   white-space: normal;
-  background: none;
-}
-
-.doc tr:hover td {
   background: none;
 }

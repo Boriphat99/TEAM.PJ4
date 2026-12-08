@@ -1,5 +1,4 @@
-/* 08_promptpay_qr.js — สร้าง PromptPay QR (EMVCo + CRC16)
-   (แยกมาจาก script.js บรรทัด 828-845; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 08_promptpay_qr.js — สร้าง PromptPay QR (EMVCo + CRC16) */
 // ---- PromptPay (EMVCo) ----
 const tlv = (t, v) => t + pad(v.length) + v;
 

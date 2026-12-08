@@ -1,5 +1,4 @@
-/* 05_supabase_config.js — ค่าเชื่อมต่อ Supabase (SB_CFG, SBON)
-   (แยกมาจาก script.js บรรทัด 682-689; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 05_supabase_config.js — ค่าเชื่อมต่อ Supabase (SB_CFG, SBON) */
 // ================= ตั้งค่าการเชื่อมต่อ Supabase =================
 // ใส่ Project URL และ anon public key (Dashboard > Project Settings > API) ถ้าเว้นว่างไว้ เว็บจะทำงานแบบเก็บข้อมูลในเบราว์เซอร์ (โหมดทดลอง)
 // หรือกำหนดค่า window.TTM_SB = {url:'https://xxxx.supabase.co', key:'eyJ...'} ในแท็กสคริปต์ก่อนหน้าไฟล์นี้

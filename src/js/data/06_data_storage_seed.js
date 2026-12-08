@@ -1,5 +1,4 @@
-/* 06_data_storage_seed.js — ข้อมูลตั้งต้น/โหมดทดลอง และการบันทึกในเบราว์เซอร์
-   (แยกมาจาก script.js บรรทัด 690-777; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 06_data_storage_seed.js — ข้อมูลตั้งต้น/โหมดทดลอง และการบันทึกในเบราว์เซอร์ */
 const K = window.TTM_PV ? 'ttm_pv_d' : 'ttm2',
   $ = s => document.querySelector(s),
   ROOMS = [];

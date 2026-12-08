@@ -1,5 +1,5 @@
 /* 21_theme_smooth.css — สลับธีมสว่าง/มืดให้เนียน
-   (ไฟล์ใหม่ โหลดต่อจาก 20 · ทำงานคู่กับ applyTheme() ใน js/18_shell_render_v2_helpers.js) */
+   (ไฟล์ใหม่ โหลดต่อจาก 20 · ทำงานคู่กับ applyTheme() ใน js/20_shell_render_icons_theme.js) */
 
 /* ให้สกรอลบาร์/ช่องฟอร์มของเบราว์เซอร์เปลี่ยนตามธีมด้วย */
 html {
@@ -30,15 +30,6 @@ html.theme-vt::view-transition-new(root) {
 
 /* 2) สำรอง (เบราว์เซอร์ไม่รองรับ): transition ชุดเดียวกันทุกองค์ประกอบ
       เดิมแต่ละอย่างใช้เวลาต่างกัน (.28s/.30s/.38s) จึงดูไล่กันเป็นช่วงๆ ตอนนี้ใช้เวลาและ easing เท่ากันหมด */
-html.theme-anim *,
-html.theme-anim *::before,
-html.theme-anim *::after {
-  transition-property:
-    background-color, border-color, color, fill, stroke, box-shadow, opacity !important;
-  transition-duration: 0.45s !important;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
-  transition-delay: 0s !important;
-}
 /* ไอคอนดวงอาทิตย์/พระจันทร์ในปุ่มสลับธีมหมุนนุ่มๆ */
 html.theme-anim .thm svg,
 .thm svg {

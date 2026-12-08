@@ -82,23 +82,13 @@
   padding: 18px 0;
 }
 
-.hs {
-  position: relative;
-  min-height: calc(100vh - 80px);
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 30px;
-  align-items: center;
-  padding: 20px 0 40px;
-}
-
 .rings {
   position: absolute;
-  left: 28%;
-  top: 50%;
   width: 0;
   height: 0;
   pointer-events: none;
+  left: 50% !important;
+  top: 50% !important;
 }
 
 .rings i {
@@ -191,22 +181,10 @@
   place-items: center;
 }
 
-.flt {
-  animation: fl 6s ease-in-out infinite alternate;
-}
-
 @keyframes fl {
   to {
     transform: translateY(-14px);
   }
-}
-
-.fc:hover {
-  transform: translateY(-6px);
-  border-color: #22778a;
-  box-shadow:
-    0 20px 40px #0008,
-    0 0 30px #54e8ff18;
 }
 
 .au .cd {

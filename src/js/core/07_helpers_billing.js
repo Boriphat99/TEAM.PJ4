@@ -1,5 +1,4 @@
-/* 07_helpers_billing.js — ตัวช่วยคำนวณ: ค่าปรับ วันครบกำหนด สถานะบิล ยอดรวม รูปแบบตัวเลข
-   (แยกมาจาก script.js บรรทัด 778-827; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 07_helpers_billing.js — ตัวช่วยคำนวณ: ค่าปรับ วันครบกำหนด สถานะบิล ยอดรวม รูปแบบตัวเลข */
 const e = s => String(s || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
   fm = n => Number(n).toLocaleString(LOCF()),
   sd = d => {

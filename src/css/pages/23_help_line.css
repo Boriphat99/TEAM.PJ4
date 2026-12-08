@@ -1,5 +1,5 @@
 /* 23_help_line.css — การ์ด LINE ในหน้า "ช่วยเหลือ": จัดข้อความ/ปุ่มให้ตรงกัน ทุกขนาดจอ
-   (ไฟล์ใหม่ · ทำงานคู่กับ markup ใหม่ใน js/17_help_news_contacts.js) */
+   (ไฟล์ใหม่ · ทำงานคู่กับ markup ใหม่ใน js/18_help_news_contacts.js) */
 .ln2 {
   background: var(--cd);
   border: 1px solid var(--ln);
@@ -11,7 +11,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #06c755;
   color: #fff;
   padding: 13px 22px;
   font-size: 15px;

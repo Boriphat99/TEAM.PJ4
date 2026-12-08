@@ -5,18 +5,6 @@
    ใช้สีและตัวแปรเดิมของธีม (--ac, --ln, --cd, --tx, --mu) จึงเข้ากับทั้งธีมสว่าง (แดง-ขาว) และธีมมืด
    ถ้าต้องการยกเลิกทั้งหมด: ลบตั้งแต่บรรทัดนี้ถึงท้ายไฟล์ แล้วลบบล็อก "UI POLISH LAYER" ท้าย script.js
    ===================================================================== */
-:root {
-  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
-  --t-fast: 0.15s;
-  --t: 0.22s;
-  --ring: color-mix(in srgb, var(--ac) 24%, transparent);
-  --sh1: 0 1px 2px rgba(17, 24, 39, 0.05), 0 6px 20px rgba(220, 38, 38, 0.07);
-  --sh2: 0 2px 6px rgba(17, 24, 39, 0.07), 0 16px 38px rgba(220, 38, 38, 0.15);
-}
-html[data-theme='dark'] {
-  --sh1: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.35);
-  --sh2: 0 2px 6px rgba(0, 0, 0, 0.5), 0 18px 42px rgba(0, 0, 0, 0.55);
-}
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -121,15 +109,6 @@ button,
     border-color var(--t),
     color var(--t);
 }
-.b.gr {
-  --bs: #16a34a40;
-}
-.b.lgb {
-  --bs: #06c75540;
-}
-html[data-theme='dark'] .b {
-  --bs: rgba(225, 29, 72, 0.38);
-}
 .b:not(.b2):hover {
   transform: translateY(-2px);
   filter: brightness(1.06) saturate(1.05);
@@ -227,6 +206,7 @@ html[data-theme='dark'] .b {
 #mo .cd,
 #dg .cd {
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  animation: ttm-pop 0.26s var(--ease) both;
 }
 #mo .cd:hover,
 #dg .cd:hover {
@@ -247,7 +227,6 @@ html[data-theme='dark'] .b {
   left: 0;
   right: 0;
   top: 0;
-  height: 3px;
   background: linear-gradient(90deg, var(--ac), transparent 80%);
   opacity: 0.85;
 }
@@ -356,9 +335,6 @@ td {
 tr:hover td {
   background: color-mix(in srgb, var(--ac) 6%, transparent);
 }
-.doc tr:hover td {
-  background: none;
-}
 .doc th {
   background: none;
   font-weight: inherit;
@@ -393,10 +369,9 @@ label {
 #mo,
 #dg {
   animation: ttm-fade 0.2s ease both;
-}
-#mo .cd,
-#dg .cd {
-  animation: ttm-pop 0.26s var(--ease) both;
+  background: rgba(18, 10, 13, 0.52) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 /* ---------- Toast ---------- */

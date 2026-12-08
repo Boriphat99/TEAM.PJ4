@@ -1,10 +1,5 @@
 /* 24_responsive_devices.css — ปรับให้สวยและใช้งานง่ายทั้ง 3 อุปกรณ์
    มือถือ ≤ 800px · แท็บเล็ต 801–1099px · คอมพิวเตอร์ ≥ 1100px  (ไฟล์ใหม่ โหลดท้ายสุด จึงทับกฎเดิมได้โดยไม่ต้องแก้ไฟล์เดิม) */
-:root {
-  --pad: clamp(14px, 3.4vw, 28px);
-  --sab: env(safe-area-inset-bottom, 0px);
-  --sat: env(safe-area-inset-top, 0px);
-}
 
 /* ---------- ทุกอุปกรณ์ ---------- */
 .mn {
@@ -18,17 +13,10 @@
   margin-inline: calc(var(--padx) * -1);
   padding-inline: var(--padx);
 }
-img,
-svg,
-video,
-canvas {
-  max-width: 100%;
-}
 table {
   max-width: 100%;
 }
-.sc,
-.tw {
+.sc {
   -webkit-overflow-scrolling: touch;
 }
 a,
@@ -89,7 +77,6 @@ button,
     gap: 2px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
   .sb::-webkit-scrollbar {

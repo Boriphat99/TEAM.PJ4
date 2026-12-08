@@ -1,13 +1,11 @@
-/* 01_logo_favicon.js — หัวไฟล์เดิม + โลโก้ (base64) และตั้ง favicon
-   (แยกมาจาก script.js บรรทัด 1-4; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 01_logo_favicon.js — หัวไฟล์เดิม + โลโก้ (base64) และตั้ง favicon */
 /* T&T Mansion — โค้ดการทำงานทั้งหมด (เชื่อมกับ index.html ด้วย <script src="script.js">)
    ตั้งค่า Supabase: แก้ SB_CFG ด้านล่าง หรือกำหนด window.TTM_SB ในแท็กสคริปต์ก่อนหน้า */
 const LG =
   'data:image/webp;base64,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';
 document.head.insertAdjacentHTML('beforeend', `<link rel="icon" href="${LG}">`);
 
-/* 02_globals_prefs.js — ไอคอนผู้ใช้, ตัวแปรภาษา/ธีม/ค่าตั้งส่วนตัว (LANG, THEME, PF)
-   (แยกมาจาก script.js บรรทัด 5-11; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 02_globals_prefs.js — ไอคอนผู้ใช้, ตัวแปรภาษา/ธีม/ค่าตั้งส่วนตัว (LANG, THEME, PF) */
 const PI =
   '<svg viewBox="0 0 24 24" width="1.05em" height="1.05em" fill="currentColor" style="vertical-align:-.15em"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.5 21.5c0-4.9 3.8-8.3 8.5-8.3s8.5 3.4 8.5 8.3z"/></svg>';
 // ที่เก็บข้อมูลโหมดออฟไลน์: โหมดตัวอย่างเก็บในแท็บนี้ (sessionStorage) ปิดแท็บแล้วหายเอง
@@ -31,8 +29,7 @@ try {
   PF = JSON.parse(localStorage.getItem('ttm_pf') || '{}');
 } catch (x) {}
 
-/* 03_i18n_dictionary.js — พจนานุกรมแปลภาษา ไทย/อังกฤษ (ขนาดใหญ่)
-   (แยกมาจาก script.js บรรทัด 12-656; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 03_i18n_dictionary.js — พจนานุกรมแปลภาษา ไทย/อังกฤษ (ขนาดใหญ่) */
 const LOCF = () => (LANG == 'en' ? 'en-GB' : 'th-TH'),
   ENm = `เลขมิเตอร์ต้องเป็นจำนวนเต็ม ไม่ติดลบ|Meter reading must be a whole number, not negative
 : เลขมิเตอร์ต้องเป็นจำนวนเต็ม|: meter reading must be a whole number
@@ -77,7 +74,6 @@ QR ตัวอย่าง|Sample QR
 อยากดูหน้าตาระบบก่อน? ไม่ต้องมีบัญชี|Want to look around first? No account needed
 ดูตัวอย่างระบบ (ข้อมูลสมมติ)|Preview the system (sample data)
 โหมดตัวอย่างระบบ|System preview mode
-ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ไม่ใช่ข้อมูลจริง · เลือกมุมมองที่อยากดู|All data here is made up, not real · pick a view
 ออกจากโหมดตัวอย่าง|Leave preview
 โหมดตัวอย่าง|Preview
 ข้อมูลสมมติ|sample data
@@ -254,14 +250,11 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 กลับ|Back
 กลุ่มผู้ใช้งาน เจ้าของ · ผู้ดูแล · ผู้เช่า|user groups: owner · admin · tenant
 กลุ่ม|groups
-การดำเนินการด่วน|Quick actions
 กลุ่มผู้ใช้งาน|user groups
 บันทึกรูป QR|Save QR image
 จ่ายจากมือถือเครื่องนี้: บันทึกรูป QR แล้วเปิดแอปธนาคาร เลือกสแกนจากรูปในเครื่อง|Paying on this phone? Save the QR image, then open your banking app and scan it from your photos
 ✓ บันทึกรูป QR แล้ว|✓ QR image saved
 เรื่องที่ผู้เช่าถามกันบ่อย กดที่คำถามเพื่อดูคำตอบ|Common questions from tenants. Tap a question to see the answer
-ยังมีคำถามอยู่?|Still have questions?
-ถามผู้ดูแลหอพักได้โดยตรง ตอบเรื่องห้องพัก บิล และการใช้งานระบบ|Ask the dorm admin directly about rooms, bills or using the system
 มีบัญชีแล้ว?|Have an account?
 เข้าสู่ระบบเพื่อดูบิลและจ่ายค่าห้อง|Sign in to view bills and pay rent
 มีคำถาม? ดูคำถามที่พบบ่อย|Questions? See the FAQ
@@ -287,8 +280,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 กด “ลืมรหัสผ่าน” ที่หน้าเข้าสู่ระบบ ระบบจะส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล หรือติดต่อผู้ดูแลหอพัก|Tap “Forgot password” on the sign-in page to get a reset link by email, or contact the dorm admin
 รับแจ้งเตือนทาง LINE ได้ไหม|Can I get LINE notifications?
 ได้ หลังเข้าสู่ระบบไปที่เมนู LINE แล้วเชื่อมบัญชี จะได้รับแจ้งบิลใหม่ เตือนก่อนครบกำหนด และใบเสร็จ|Yes. After signing in, open the LINE menu and link your account to get new bills, due-date reminders and receipts
-พร้อมใช้งานแล้ว|Ready when you are
-เข้าสู่ระบบด้วยบัญชีที่ได้รับจากผู้ดูแลหอพัก ดูบิลและจ่ายค่าห้องได้ทันที|Sign in with the account from your dorm admin to view bills and pay rent right away
 ติดต่อหอพัก|Contact the dorm
 การเข้าสู่ระบบหมดอายุ หรือมีการออกจากระบบจากเครื่องอื่น|Your session has ended, or you were signed out on another device
 กรุณาเข้าสู่ระบบใหม่|Please sign in again
@@ -325,20 +316,10 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 เมนูที่ใช้บ่อย|Common tasks
 ติดต่อหอพักได้ทางโทรศัพท์หรือ LINE|Contact the dorm by phone or LINE
 แจ้งปัญหาหรือสอบถามผู้ดูแลได้ที่นี่ ผู้ดูแลจะตอบกลับในหน้านี้|Report a problem or ask the admin here. Replies appear on this page
-เก็บค่าเช่า ค่าไฟ และออกใบเสร็จผ่านหน้าเว็บ|Collect rent and electricity and issue receipts on the web
-ดูบิลออนไลน์|Bills online
-ตัวเลขของหอพัก|The dorm in numbers
-ระบบทำอะไรได้บ้าง|What the system does
-ผู้เช่าชำระเงินอย่างไร|How tenants pay
-ดูบิลและชำระค่าหอ|View bills and pay rent
 สถิติ|Statistics
-ทางลัด|Shortcuts
 ตั้งค่าหอพัก|Dorm settings
-เบอร์โทรและ LINE ของหอพัก|Dorm phone and LINE
-ส่งเรื่องถึงผู้ดูแล คำตอบจะขึ้นในหน้านี้|Send a request to the admin. Replies appear on this page
 ส่งคำขอแล้ว|Request sent
 เลือกเหตุผล|Select a reason
-การแสดงผล|Display
 กำลังดำเนินการ|In progress
 กำลังสร้างรูปใบเสร็จ|Creating receipt image
 ของเดือนถัดไป มีค่าปรับวันละ|of next month; late fee per day:
@@ -354,7 +335,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ข้อมูลส่วนตัว|Personal information
 ครบกำหนดวันที่|Due on day
 ครบกำหนด|Due
-ครบทุกขั้นตอนการเก็บค่าหอพัก|Every step of dorm fee collection
 ครอปรูปโปรไฟล์|Crop profile photo
 ครอปรูปได้ก่อนบันทึก|crop before saving
 ครั้งต่อไปให้เข้าสู่ระบบด้วยรหัสผ่านใหม่|Next time, sign in with your new password
@@ -396,7 +376,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 จ่ายตรงเวลา|Paid on time
 ชั้น|Floor
 ชาย|Male
-ชำระเงินง่ายใน|Pay easily in
 ชำระเงินผ่าน|Pay via
 ชำระเงินแล้ว|Payment received
 ชำระเงิน|Payment
@@ -410,7 +389,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ชื่อหอพัก (บนเอกสาร)|Dorm name (on documents)
 ช่วงเวลา|Period
 ช่วยเหลือ|Help
-ช่องทางการชำระเงิน|Payment channels
 ช่องทางการติดต่อ|Contact channels
 ช้าเฉลี่ย|Avg. late
 ซูม|Zoom
@@ -421,21 +399,18 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ดูห้อง|View room
 ดูและแก้ไขข้อมูลส่วนตัว|View and edit your personal information
 ดูใบแจ้งหนี้ของห้องคุณ|View your room's invoice
-ดูใบแจ้งหนี้ / ชำระเงิน|View invoice / pay
 ดูใบแจ้งหนี้|View invoice
 ด้วยแอปธนาคาร|with your banking app
 ตกลง|OK
 ตรวจสอบสลิป อนุมัติ/ปฏิเสธ และรับเงินสด|Review slips, approve/reject and receive cash
 ตรวจสอบสลิป|Review slips
 ตัวเลขอ้างอิงจากการตั้งค่าของหอพัก|Figures based on the dorm's settings
-ตั้งค่าทรัพย์สิน|Property settings
 ตั้งค่าระบบ|System settings
 ตั้งค่าแล้ว|Configured
 ตั้งค่า|Settings
 ตั้งรหัสผ่านใหม่สำเร็จ กรุณาเข้าสู่ระบบ|New password set. Please sign in
 ตั้งรหัสผ่านใหม่|Set new password
 ตามยอดสุทธิของใบแจ้งหนี้อัตโนมัติ|QR is generated automatically from the invoice total
-ติดต่อเราผ่านช่องทางที่คุณสะดวก|Contact us through your preferred channel
 ต่อรูป|per image
 ต่อไป|Next
 ต้องการออกบิลต่อหรือไม่|Do you want to continue issuing invoices?
@@ -512,7 +487,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 พิมพ์ข้อความตอบกลับ|Type a reply
 ส่งคำตอบแล้ว|Reply sent
 ส่งคำตอบ|Send reply
-คำขอจากผู้ใช้ (ช่วยเหลือผู้ส่งคำขอ)|Requests from users (help the senders)
 /เดือน|/month
 / เดือน|/ month
 /หน่วย|/unit
@@ -537,7 +511,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 มีผู้เช่า|Occupied
 ยกเลิก|Cancel
 ยอดขึ้นอัตโนมัติ|amount filled automatically
-ยอดชำระทั้งสิ้น|Total paid
 ยอดที่ชำระแล้วเทียบกับยอดรวมสูงสุดของเดือน|Paid amount vs. the month's highest total
 ยอดที่ชำระ|Amount paid
 ยอดที่ต้องชำระ|Amount due
@@ -564,7 +537,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ยังไม่ได้กรอกเลขมิเตอร์ใหม่|New meter reading not entered
 ยังไม่ได้จัดห้อง|Not assigned to a room
 ยังไม่ได้ตั้งค่า|Not set
-ยินดีต้อนรับกลับ|Welcome back
 ยินดีต้อนรับสู่|Welcome to
 ยืนยันตัวตนด้วยอีเมลและเบอร์โทรที่ลงทะเบียนไว้ แล้วตั้งรหัสผ่านใหม่|Verify with your registered email and phone, then set a new password
 ยืนยันย้ายออก|Confirm move-out
@@ -699,7 +671,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 วันเริ่มสัญญา|Contract start date
 วัน|days
 วิธีชำระ|Payment method
-วิเคราะห์เชิงลึก|Insights
 ว่าง|Vacant
 ศูนย์ช่วยเหลือ|Help center
 สถานะผู้เช่า|Tenant status
@@ -723,7 +694,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 สแกน|Scan
 สว่าง|Light
 ส่งคำขอช่วยเหลือ|Send help request
-ส่งคำขอแล้ว เราจะตอบกลับโดยเร็วที่สุด|Request sent. We will reply as soon as possible
 ส่งคำขอใหม่|New request
 ส่งคำขอ|Send request
 ส่งออกแล้ว|Exported
@@ -812,7 +782,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 เพิ่มเพื่อนใน|Add friend on
 เพื่อย้ายผู้เช่าออกพร้อมเปลี่ยนสถานะห้อง|to move the tenant out and change the room status
 เพื่อเพิ่มเพื่อน|to add friend
-เราจะตอบกลับโดยเร็วที่สุด|we will reply as soon as possible
 เริ่มสัญญา|Start
 เรียกเก็บ|Billing
 เรื่อง|Subject
@@ -851,8 +820,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 แนบรูปภาพ|Attach images
 แนบสลิปโอนเงิน|Attach transfer slip
 แนบได้สูงสุด|Up to
-แนวโน้มรายรับ|Revenue trend
-แบบออนไลน์เรียลไทม์|Online, real-time
 แมนชั่น|Mansion
 และแนบสลิป|and attach the slip
 แล้ว|already
@@ -907,10 +874,7 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 โหมดกลางคืน|Night mode
 ตัว|chars
 บัญชี|Account
-ทุกอย่างของหอพัก|Everything for your dorm
-ในหน้าจอเดียว|on one screen
-ดูฟีเจอร์ ›|See features ›
-เก็บค่าเช่า ค่าไฟ และออกใบเสร็จ ครบในที่เดียว|Rent, electricity and receipts, all in one place`
+ดูฟีเจอร์ ›|See features ›`
     .split('\n')
     .map(l => l.split('|'))
     .filter(x => x.length == 2 && x[0])
@@ -988,8 +952,7 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
     }
   };
 
-/* 04_i18n_apply_prefs.js — ใช้ภาษา/ธีม/ค่าตั้งส่วนตัวกับหน้าเว็บ (applyPf, setPf)
-   (แยกมาจาก script.js บรรทัด 657-681; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 04_i18n_apply_prefs.js — ใช้ภาษา/ธีม/ค่าตั้งส่วนตัวกับหน้าเว็บ (applyPf, setPf) */
 new MutationObserver(l => {
   if (LANG != 'en') return;
   l.forEach(m => (m.type == 'characterData' ? tlN(m.target) : m.addedNodes.forEach(tlN)));
@@ -1024,8 +987,7 @@ function setPf(k, v) {
   restoreForm(snap);
 }
 
-/* 05_supabase_config.js — ค่าเชื่อมต่อ Supabase (SB_CFG, SBON)
-   (แยกมาจาก script.js บรรทัด 682-689; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 05_supabase_config.js — ค่าเชื่อมต่อ Supabase (SB_CFG, SBON) */
 // ================= ตั้งค่าการเชื่อมต่อ Supabase =================
 // ใส่ Project URL และ anon public key (Dashboard > Project Settings > API) ถ้าเว้นว่างไว้ เว็บจะทำงานแบบเก็บข้อมูลในเบราว์เซอร์ (โหมดทดลอง)
 // หรือกำหนดค่า window.TTM_SB = {url:'https://xxxx.supabase.co', key:'eyJ...'} ในแท็กสคริปต์ก่อนหน้าไฟล์นี้
@@ -1035,8 +997,7 @@ const SB_CFG = window.TTM_SB || {
   },
   SBON = !!(SB_CFG.url && SB_CFG.key);
 
-/* 06_data_storage_seed.js — ข้อมูลตั้งต้น/โหมดทดลอง และการบันทึกในเบราว์เซอร์
-   (แยกมาจาก script.js บรรทัด 690-777; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 06_data_storage_seed.js — ข้อมูลตั้งต้น/โหมดทดลอง และการบันทึกในเบราว์เซอร์ */
 const K = window.TTM_PV ? 'ttm_pv_d' : 'ttm2',
   $ = s => document.querySelector(s),
   ROOMS = [];
@@ -1125,8 +1086,7 @@ let save = () => {
   }
 };
 
-/* 07_helpers_billing.js — ตัวช่วยคำนวณ: ค่าปรับ วันครบกำหนด สถานะบิล ยอดรวม รูปแบบตัวเลข
-   (แยกมาจาก script.js บรรทัด 778-827; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 07_helpers_billing.js — ตัวช่วยคำนวณ: ค่าปรับ วันครบกำหนด สถานะบิล ยอดรวม รูปแบบตัวเลข */
 const e = s => String(s || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
   fm = n => Number(n).toLocaleString(LOCF()),
   sd = d => {
@@ -1204,8 +1164,7 @@ const e = s => String(s || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) +
   },
   pad = n => String(n).padStart(2, '0');
 
-/* 08_promptpay_qr.js — สร้าง PromptPay QR (EMVCo + CRC16)
-   (แยกมาจาก script.js บรรทัด 828-845; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 08_promptpay_qr.js — สร้าง PromptPay QR (EMVCo + CRC16) */
 // ---- PromptPay (EMVCo) ----
 const tlv = (t, v) => t + pad(v.length) + v;
 
@@ -1232,8 +1191,7 @@ function ppay(id, amt) {
   return d + crc(d);
 }
 
-/* 09_state_ui_helpers.js — ตัวแปรสถานะหน้าเว็บ, บทบาท, รอบบิล, toast/dialog/modal
-   (แยกมาจาก script.js บรรทัด 846-899; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 09_state_ui_helpers.js — ตัวแปรสถานะหน้าเว็บ, บทบาท, รอบบิล, toast/dialog/modal */
 // ---- ตรวจความปลอดภัยของรหัสผ่านใหม่ (คืนข้อความเตือน หรือ '' ถ้าใช้ได้) ----
 // อย่างน้อย 8 ตัว · มีทั้งตัวอักษรและตัวเลข · ไม่ใช่รหัสที่คาดเดาง่าย · ไม่มีชื่ออีเมลอยู่ในรหัส
 const PW_WEAK = [
@@ -1439,8 +1397,7 @@ window.addEventListener('popstate', ev => {
   if (U && st && st.ttm && st.p && st.p != P) go(st.p, 1);
 });
 
-/* 10_pages_public_auth.js — หน้าต้อนรับ เข้าสู่ระบบ ลืมรหัสผ่าน ออกจากระบบ
-   (แยกมาจาก script.js บรรทัด 900-951; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 10_pages_public_auth.js — หน้าต้อนรับ เข้าสู่ระบบ ลืมรหัสผ่าน ออกจากระบบ */
 // ---- public pages ----
 const bgL = c =>
   `<div class="bgL"><div class="orb px" style="--k:40;left:-8%;top:-10%;width:520px;height:520px"><i style="background:radial-gradient(circle,#0e7490cc,transparent 65%)"></i></div><div class="orb px" style="--k:-30;right:-10%;top:20%;width:620px;height:620px"><i style="background:radial-gradient(circle,#3730a3cc,transparent 65%);animation-delay:-4s"></i></div><div class="orb px" style="--k:20;left:30%;bottom:-20%;width:480px;height:480px"><i style="background:radial-gradient(circle,#0891b266,transparent 65%);animation-delay:-8s"></i></div><div class="g3"></div>${c ? '<canvas id="pc"></canvas>' : ''}</div>`;
@@ -1792,8 +1749,7 @@ function out() {
   lout(r);
 }
 
-/* 11_admin_payments_report.js — ผู้ดูแล: ตารางบิล อนุมัติ/ปฏิเสธสลิป รับเงินสด รายงาน
-   (แยกมาจาก script.js บรรทัด 952-987; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 11_admin_payments_report.js — ผู้ดูแล: ตารางบิล อนุมัติ/ปฏิเสธสลิป รับเงินสด รายงาน */
 // ---- admin pages ----
 const FL = [
   ['all', 'ทั้งหมด'],
@@ -2058,8 +2014,7 @@ function repTop() {
   );
 }
 
-/* 12_admin_pages_forms.js — ผู้ดูแล: หน้าต่างๆ (pg), ตั้งค่า ห้อง ผู้เช่า แก้บิล ค่าใช้จ่ายเพิ่ม
-   (แยกมาจาก script.js บรรทัด 988-1070; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 12_admin_pages_forms.js — ผู้ดูแล: หน้าต่างๆ (pg), ตั้งค่า ห้อง ผู้เช่า แก้บิล ค่าใช้จ่ายเพิ่ม */
 const pg = {
   dash() {
     const I = D.inv,
@@ -2483,8 +2438,7 @@ function BLD(z) {
   return `<i class="ci" style="width:${z}px;height:${z}px;flex:0 0 auto"><svg viewBox="0 0 24 24" width="${Math.round(z * 0.56)}" height="${Math.round(z * 0.56)}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M14 10h5a1 1 0 0 1 1 1v10"/><path d="M3 21h18"/><path d="M8 8h2M8 12h2M8 16h2M17 14h.01M17 17h.01"/></svg></i>`;
 }
 
-/* 13_public_stats_dashboard.js — ข้อมูลสรุปแดชบอร์ดตัวอย่างหน้าต้อนรับ (public_stats)
-   (แยกมาจาก script.js บรรทัด 1071-1082; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 13_public_stats_dashboard.js — ข้อมูลสรุปแดชบอร์ดตัวอย่างหน้าต้อนรับ (public_stats) */
 // ---- ข้อมูลสรุปแบบสาธารณะ (ไม่มีชื่อผู้เช่า) สำหรับแดชบอร์ดตัวอย่างหน้าต้อนรับ: โหลดใหม่ทุก 1 ชั่วโมง ----
 var PUBD = null,
   PUBT = 0;
@@ -2563,8 +2517,7 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) pubLoad();
 });
 
-/* 14_admin_meter_billing.js — ผู้ดูแล: จดมิเตอร์ ล็อกรอบบิล ออกบิล
-   (แยกมาจาก script.js บรรทัด 1083-1095; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 14_admin_meter_billing.js — ผู้ดูแล: จดมิเตอร์ ล็อกรอบบิล ออกบิล */
 function pall() {
   const c = pcur(),
     pv = padd(c, -1),
@@ -2750,110 +2703,8 @@ function iss2() {
   } else alert('ยังไม่ได้กรอกเลขมิเตอร์ใหม่');
 }
 
-/* 15_tenant_pay_receipt.js — ผู้เช่า: บิลของฉัน แจ้งชำระ/สลิป ใบเสร็จ
-   (แยกมาจาก script.js บรรทัด 1096-1152; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
-// ---- tenant pages ----
-pg.my = () => {
-  const l = D.inv.filter(i => mine(i) && i.s != 'paid');
-  return `<h2>ใบแจ้งหนี้ของฉัน</h2><p class="mu">${U.room ? 'ห้อง ' + U.room : U.out ? 'ย้ายออกแล้ว' : 'ยังไม่ได้จัดห้อง'} · ${e(U.name)}</p>${U.room || U.out ? '' : `<div class="note">${NI('info')}ลงทะเบียนสำเร็จแล้ว รอผู้ดูแลจัดห้องพักให้ จึงจะมีใบแจ้งหนี้</div>`}${U.out ? '<div class="note">คุณย้ายออกแล้ว · ชำระบิลที่ค้างอยู่ได้ที่หน้านี้ หลังชำระครบบัญชีจะเข้าใช้งานไม่ได้อีก</div>' : ''}<div class="note">${NI('cash')}ชำระผ่าน PromptPay QR · หากต้องการชำระเงินสด สามารถชำระได้ที่หน้าเคาน์เตอร์</div><div style="margin-top:14px;display:grid;gap:14px">${
-    l
-      .map(i => {
-        const s = st(i);
-        return `<div class="cd"><div style="display:flex;justify-content:space-between"><b>${mlab(i)}</b>${pill(i)}</div><div class="big">฿${fm(tot(i))}</div>${i.fin ? '' : `<div class="bd mu"><span>ค่าเช่า</span><span>฿${fm(i.rent)}</span></div>`}<div class="bd mu"><span>ค่าไฟ ${i.u} หน่วย × ${brate(i)}</span><span>฿${fm(i.el)}</span></div>${i.x ? `<div class="bd mu"><span>${e(i.xn || 'ค่าใช้จ่ายเพิ่มเติม')}</span><span>฿${fm(i.x)}</span></div>` : ''}${tot(i) > base(i) ? `<div class="bd" style="color:#fb7185"><span>ค่าปรับ</span><span>฿${fm(tot(i) - base(i))}</span></div>` : ''}<p class="mu">ครบกำหนด ${dt(due(i))}</p>${i.s == 'unpaid' && i.rj ? `<div class="note" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca">${NI('warn')}สลิปถูกปฏิเสธ: ${e(i.rj)}<br>กรุณาตรวจสอบแล้วส่งสลิปใหม่</div>` : ''}${i.s == 'pending' ? '<span class="mu">รอผู้ดูแลตรวจสอบ · ส่งสลิปผิดแก้ไขได้ก่อนผู้ดูแลยืนยัน</span> ' : ''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="b" onclick="vi('${i.id}')">ดูใบแจ้งหนี้</button>${i.s == 'pending' && i.mt != 'cash' ? `<button class="b b2" onclick="pm('${i.id}')">แก้ไข/ส่งสลิปใหม่</button>` : ''}</div></div>`;
-      })
-      .join('') || `<div class="cd mu empty-ok">${NI('ok')}ไม่มีบิลค้างชำระ</div>`
-  }</div>`;
-};
-pg.hist = () => {
-  const l = D.inv.filter(i => mine(i) && i.s == 'paid');
-  return `<h2>ประวัติ & ใบเสร็จ</h2><div class="cd sc" style="margin-top:14px"><table><tr><th>รอบบิล</th><th>ยอด</th><th>วันที่ชำระ</th><th></th></tr>${l.map(i => `<tr><td>${mlab(i)}</td><td>฿${fm(tot(i))}</td><td>${dt(i.paid)}</td><td><button class="b b2 sm rok" onclick="rc('${i.id}')">ใบเสร็จ</button></td></tr>`).join('') || '<tr><td colspan=4 class=mu>ยังไม่มีประวัติ</td></tr>'}</table></div>`;
-};
-const fz = i => (i.s == 'pending' ? i.fine || 0 : fine(i)); // ส่งสลิปใหม่: ค่าปรับคงตามวันที่แจ้งชำระครั้งแรก
-function pm(id) {
-  const i = gi(id),
-    pd = i.s == 'pending',
-    f = fz(i),
-    t = base(i) + f;
-  SLIP = null;
-  SLIPQ = null;
-  mo(`<div class="mh"><h3>${pd ? 'แก้ไขสลิป · ส่งสลิปใหม่' : 'ชำระเงินผ่าน PromptPay'}</h3><span class="mu">${i.id}</span></div>
- <div class="amt"><small>ยอดที่ต้องชำระ</small><div class="big">฿${fm(t)}</div><small>ครบกำหนด ${dt(due(i))}${late(i) > 0 ? ` · <b style="color:#fb7185">เลยกำหนด ${late(i)} วัน</b>` : ''}</small></div>
- <div class="bk">${i.fin ? '' : `<div class="bd"><span>ค่าเช่า</span><span>฿${fm(i.rent)}</span></div>`}<div class="bd"><span>ค่าไฟ ${i.u} หน่วย</span><span>฿${fm(i.el)}</span></div>${i.x ? `<div class="bd"><span>${e(i.xn || 'ค่าใช้จ่ายเพิ่มเติม')}</span><span>฿${fm(i.x)}</span></div>` : ''}${f ? `<div class="bd" style="color:#fb7185"><span>ค่าปรับ (นับถึงวันที่แจ้งชำระ)</span><span>฿${f}</span></div>` : ''}</div>
- ${pd ? '<div class="note">ผู้ดูแลยังไม่ได้ยืนยัน จึงส่งสลิปใหม่ได้ · เมื่อผู้ดูแลยืนยันแล้วจะแก้ไขไม่ได้</div>' : ''}${!pd && i.rj ? `<div class="note" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca">${NI('warn')}สลิปครั้งก่อนถูกปฏิเสธ: ${e(i.rj)}</div>` : ''}<div class="st"><b>1</b> สแกน QR ด้วยแอปธนาคาร</div><div class="qrc"><div class="qr" id="qr"></div><small class="mu">ยอดเงินจะขึ้นอัตโนมัติ ไม่ต้องกรอกเอง</small><button class="b b2 sm qrsv" type="button" onclick="qrSave('${id}')">${IC.dl || ''}บันทึกรูป QR</button><small class="mu qrsv-h">จ่ายจากมือถือเครื่องนี้: บันทึกรูป QR แล้วเปิดแอปธนาคาร เลือกสแกนจากรูปในเครื่อง</small></div>
- <div class="st"><b>2</b> อัปโหลดสลิปโอนเงิน (JPG/PNG)</div><label class="drop" id="sfz" ondragover="event.preventDefault();this.classList.add('on')" ondragleave="this.classList.remove('on')" ondrop="slDrop(event)"><input type="file" id="sf" accept="image/jpeg,image/png" onchange="sl(this)"><img class="dz-pv" id="sfp" alt="ตัวอย่างสลิป" hidden><span class="dz-ic">${IC.up}</span><span class="dz-t"><b id="sfn">เลือกรูปสลิป</b><span class="dz-or"> หรือลากไฟล์มาวางที่นี่</span></span><small class="mu" id="sfh">JPG หรือ PNG ไม่เกิน 8 MB</small></label><div id="sfq" class="slq" hidden></div>
- <button class="b" style="width:100%" onclick="sub('${id}')">${pd ? 'ส่งสลิปใหม่' : 'แจ้งชำระเงิน'}</button>
- <div class="note">${NI('cash')}หากต้องการชำระเงินสด สามารถชำระได้ที่หน้าเคาน์เตอร์</div>
- <button class="b b2 sm" style="margin-top:8px" onclick="vi('${id}')">‹ กลับไปดูใบแจ้งหนี้</button>`);
-  tm(id);
-}
-function tm(id) {
-  const i = gi(id);
-  try {
-    const k = qrcode(0, 'M');
-    k.addData(ppay(D.set.pp, base(i) + fz(i)));
-    k.make();
-    $('#qr').innerHTML = k.createSvgTag(5, 2);
-  } catch (x) {
-    $('#qr').textContent = 'สร้าง QR ไม่สำเร็จ';
-  }
-}
-// บันทึกรูป QR ลงเครื่อง: จ่ายด้วยมือถือเครื่องเดียวกันได้ (แอปธนาคารสแกนจากรูปในเครื่อง)
-async function qrSave(id) {
-  const i = gi(id),
-    amt = base(i) + fz(i);
-  try {
-    const k = qrcode(0, 'M');
-    k.addData(ppay(D.set.pp, amt));
-    k.make();
-    const n = k.getModuleCount(),
-      cs = 12,
-      pad = 48,
-      q = n * cs,
-      W = q + pad * 2,
-      H = q + pad * 2 + 110,
-      c = document.createElement('canvas');
-    c.width = W;
-    c.height = H;
-    const x = c.getContext('2d');
-    x.fillStyle = '#fff';
-    x.fillRect(0, 0, W, H);
-    x.fillStyle = '#000';
-    for (let r = 0; r < n; r++) for (let cc = 0; cc < n; cc++) if (k.isDark(r, cc)) x.fillRect(pad + cc * cs, pad + r * cs, cs, cs);
-    x.textAlign = 'center';
-    x.fillStyle = '#9e0f2c';
-    x.font = 'bold 40px sans-serif';
-    x.fillText('฿' + fm(amt), W / 2, q + pad + 58);
-    x.fillStyle = '#555';
-    x.font = '24px sans-serif';
-    x.fillText((D.set.name || 'T&T Mansion') + ' · ' + id, W / 2, q + pad + 96);
-    const blob = await new Promise(r => c.toBlob(r, 'image/png')),
-      fn = 'qr-' + id + '.png';
-    // มือถือที่แชร์ไฟล์ได้: เปิดเมนูแชร์ (มีปุ่มบันทึกรูปภาพ)
-    try {
-      const f = new File([blob], fn, { type: 'image/png' });
-      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) {
-        await navigator.share({ files: [f] });
-        return;
-      }
-    } catch (z) {
-      if (z && z.name == 'AbortError') return;
-    }
-    const u = URL.createObjectURL(blob),
-      a = document.createElement('a');
-    a.href = u;
-    a.download = fn;
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      a.remove();
-      URL.revokeObjectURL(u);
-    }, 10000);
-    tt('✓ บันทึกรูป QR แล้ว');
-  } catch (z) {
-    alert('บันทึกรูป QR ไม่สำเร็จ: ' + thErr(z));
-  }
-}
+/* 15_slip_qr_reader.js — อ่าน QR มุมสลิปโอนเงิน (รหัสธนาคาร + เลขอ้างอิงรายการ) เพื่อตรวจสลิปซ้ำ
+   ใช้ในหน้าแจ้งชำระของผู้เช่า (16_tenant_pay_receipt.js) และหน้าดูสลิปของผู้ดูแล (27_slip_viewer.js) */
 // ---------- ตรวจสลิปเบื้องต้นจาก QR มุมสลิป (mini QR ตามมาตรฐานธนาคารไทย) ----------
 // ในQR มีรหัสธนาคารที่โอน + เลขอ้างอิงรายการ (ไม่มียอดเงิน) ใช้กันสลิปซ้ำ และให้ผู้ดูแลเห็นเลขอ้างอิง
 // อ่านด้วย BarcodeDetector ของเบราว์เซอร์ถ้ามี ไม่มีจึงโหลด jsQR (ครั้งแรกที่ใช้)
@@ -2959,6 +2810,109 @@ async function readSlipQR(img) {
     if (q) return q;
   }
   return null;
+}
+
+/* 16_tenant_pay_receipt.js — ผู้เช่า: บิลของฉัน แจ้งชำระ/สลิป ใบเสร็จ */
+// ---- tenant pages ----
+pg.my = () => {
+  const l = D.inv.filter(i => mine(i) && i.s != 'paid');
+  return `<h2>ใบแจ้งหนี้ของฉัน</h2><p class="mu">${U.room ? 'ห้อง ' + U.room : U.out ? 'ย้ายออกแล้ว' : 'ยังไม่ได้จัดห้อง'} · ${e(U.name)}</p>${U.room || U.out ? '' : `<div class="note">${NI('info')}ลงทะเบียนสำเร็จแล้ว รอผู้ดูแลจัดห้องพักให้ จึงจะมีใบแจ้งหนี้</div>`}${U.out ? '<div class="note">คุณย้ายออกแล้ว · ชำระบิลที่ค้างอยู่ได้ที่หน้านี้ หลังชำระครบบัญชีจะเข้าใช้งานไม่ได้อีก</div>' : ''}<div class="note">${NI('cash')}ชำระผ่าน PromptPay QR · หากต้องการชำระเงินสด สามารถชำระได้ที่หน้าเคาน์เตอร์</div><div style="margin-top:14px;display:grid;gap:14px">${
+    l
+      .map(i => {
+        return `<div class="cd"><div style="display:flex;justify-content:space-between"><b>${mlab(i)}</b>${pill(i)}</div><div class="big">฿${fm(tot(i))}</div>${i.fin ? '' : `<div class="bd mu"><span>ค่าเช่า</span><span>฿${fm(i.rent)}</span></div>`}<div class="bd mu"><span>ค่าไฟ ${i.u} หน่วย × ${brate(i)}</span><span>฿${fm(i.el)}</span></div>${i.x ? `<div class="bd mu"><span>${e(i.xn || 'ค่าใช้จ่ายเพิ่มเติม')}</span><span>฿${fm(i.x)}</span></div>` : ''}${tot(i) > base(i) ? `<div class="bd" style="color:#fb7185"><span>ค่าปรับ</span><span>฿${fm(tot(i) - base(i))}</span></div>` : ''}<p class="mu">ครบกำหนด ${dt(due(i))}</p>${i.s == 'unpaid' && i.rj ? `<div class="note" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca">${NI('warn')}สลิปถูกปฏิเสธ: ${e(i.rj)}<br>กรุณาตรวจสอบแล้วส่งสลิปใหม่</div>` : ''}${i.s == 'pending' ? '<span class="mu">รอผู้ดูแลตรวจสอบ · ส่งสลิปผิดแก้ไขได้ก่อนผู้ดูแลยืนยัน</span> ' : ''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="b" onclick="vi('${i.id}')">ดูใบแจ้งหนี้</button>${i.s == 'pending' && i.mt != 'cash' ? `<button class="b b2" onclick="pm('${i.id}')">แก้ไข/ส่งสลิปใหม่</button>` : ''}</div></div>`;
+      })
+      .join('') || `<div class="cd mu empty-ok">${NI('ok')}ไม่มีบิลค้างชำระ</div>`
+  }</div>`;
+};
+pg.hist = () => {
+  const l = D.inv.filter(i => mine(i) && i.s == 'paid');
+  return `<h2>ประวัติ & ใบเสร็จ</h2><div class="cd sc" style="margin-top:14px"><table><tr><th>รอบบิล</th><th>ยอด</th><th>วันที่ชำระ</th><th></th></tr>${l.map(i => `<tr><td>${mlab(i)}</td><td>฿${fm(tot(i))}</td><td>${dt(i.paid)}</td><td><button class="b b2 sm rok" onclick="rc('${i.id}')">ใบเสร็จ</button></td></tr>`).join('') || '<tr><td colspan=4 class=mu>ยังไม่มีประวัติ</td></tr>'}</table></div>`;
+};
+const fz = i => (i.s == 'pending' ? i.fine || 0 : fine(i)); // ส่งสลิปใหม่: ค่าปรับคงตามวันที่แจ้งชำระครั้งแรก
+function pm(id) {
+  const i = gi(id),
+    pd = i.s == 'pending',
+    f = fz(i),
+    t = base(i) + f;
+  SLIP = null;
+  SLIPQ = null;
+  mo(`<div class="mh"><h3>${pd ? 'แก้ไขสลิป · ส่งสลิปใหม่' : 'ชำระเงินผ่าน PromptPay'}</h3><span class="mu">${i.id}</span></div>
+ <div class="amt"><small>ยอดที่ต้องชำระ</small><div class="big">฿${fm(t)}</div><small>ครบกำหนด ${dt(due(i))}${late(i) > 0 ? ` · <b style="color:#fb7185">เลยกำหนด ${late(i)} วัน</b>` : ''}</small></div>
+ <div class="bk">${i.fin ? '' : `<div class="bd"><span>ค่าเช่า</span><span>฿${fm(i.rent)}</span></div>`}<div class="bd"><span>ค่าไฟ ${i.u} หน่วย</span><span>฿${fm(i.el)}</span></div>${i.x ? `<div class="bd"><span>${e(i.xn || 'ค่าใช้จ่ายเพิ่มเติม')}</span><span>฿${fm(i.x)}</span></div>` : ''}${f ? `<div class="bd" style="color:#fb7185"><span>ค่าปรับ (นับถึงวันที่แจ้งชำระ)</span><span>฿${f}</span></div>` : ''}</div>
+ ${pd ? '<div class="note">ผู้ดูแลยังไม่ได้ยืนยัน จึงส่งสลิปใหม่ได้ · เมื่อผู้ดูแลยืนยันแล้วจะแก้ไขไม่ได้</div>' : ''}${!pd && i.rj ? `<div class="note" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca">${NI('warn')}สลิปครั้งก่อนถูกปฏิเสธ: ${e(i.rj)}</div>` : ''}<div class="st"><b>1</b> สแกน QR ด้วยแอปธนาคาร</div><div class="qrc"><div class="qr" id="qr"></div><small class="mu">ยอดเงินจะขึ้นอัตโนมัติ ไม่ต้องกรอกเอง</small><button class="b b2 sm qrsv" type="button" onclick="qrSave('${id}')">${IC.dl || ''}บันทึกรูป QR</button><small class="mu qrsv-h">จ่ายจากมือถือเครื่องนี้: บันทึกรูป QR แล้วเปิดแอปธนาคาร เลือกสแกนจากรูปในเครื่อง</small></div>
+ <div class="st"><b>2</b> อัปโหลดสลิปโอนเงิน (JPG/PNG)</div><label class="drop" id="sfz" ondragover="event.preventDefault();this.classList.add('on')" ondragleave="this.classList.remove('on')" ondrop="slDrop(event)"><input type="file" id="sf" accept="image/jpeg,image/png" onchange="sl(this)"><img class="dz-pv" id="sfp" alt="ตัวอย่างสลิป" hidden><span class="dz-ic">${IC.up}</span><span class="dz-t"><b id="sfn">เลือกรูปสลิป</b><span class="dz-or"> หรือลากไฟล์มาวางที่นี่</span></span><small class="mu" id="sfh">JPG หรือ PNG ไม่เกิน 8 MB</small></label><div id="sfq" class="slq" hidden></div>
+ <button class="b" style="width:100%" onclick="sub('${id}')">${pd ? 'ส่งสลิปใหม่' : 'แจ้งชำระเงิน'}</button>
+ <div class="note">${NI('cash')}หากต้องการชำระเงินสด สามารถชำระได้ที่หน้าเคาน์เตอร์</div>
+ <button class="b b2 sm" style="margin-top:8px" onclick="vi('${id}')">‹ กลับไปดูใบแจ้งหนี้</button>`);
+  tm(id);
+}
+function tm(id) {
+  const i = gi(id);
+  try {
+    const k = qrcode(0, 'M');
+    k.addData(ppay(D.set.pp, base(i) + fz(i)));
+    k.make();
+    $('#qr').innerHTML = k.createSvgTag(5, 2);
+  } catch (x) {
+    $('#qr').textContent = 'สร้าง QR ไม่สำเร็จ';
+  }
+}
+// บันทึกรูป QR ลงเครื่อง: จ่ายด้วยมือถือเครื่องเดียวกันได้ (แอปธนาคารสแกนจากรูปในเครื่อง)
+async function qrSave(id) {
+  const i = gi(id),
+    amt = base(i) + fz(i);
+  try {
+    const k = qrcode(0, 'M');
+    k.addData(ppay(D.set.pp, amt));
+    k.make();
+    const n = k.getModuleCount(),
+      cs = 12,
+      pad = 48,
+      q = n * cs,
+      W = q + pad * 2,
+      H = q + pad * 2 + 110,
+      c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const x = c.getContext('2d');
+    x.fillStyle = '#fff';
+    x.fillRect(0, 0, W, H);
+    x.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let cc = 0; cc < n; cc++) if (k.isDark(r, cc)) x.fillRect(pad + cc * cs, pad + r * cs, cs, cs);
+    x.textAlign = 'center';
+    x.fillStyle = '#9e0f2c';
+    x.font = 'bold 40px sans-serif';
+    x.fillText('฿' + fm(amt), W / 2, q + pad + 58);
+    x.fillStyle = '#555';
+    x.font = '24px sans-serif';
+    x.fillText((D.set.name || 'T&T Mansion') + ' · ' + id, W / 2, q + pad + 96);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png')),
+      fn = 'qr-' + id + '.png';
+    // มือถือที่แชร์ไฟล์ได้: เปิดเมนูแชร์ (มีปุ่มบันทึกรูปภาพ)
+    try {
+      const f = new File([blob], fn, { type: 'image/png' });
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f] });
+        return;
+      }
+    } catch (z) {
+      if (z && z.name == 'AbortError') return;
+    }
+    const u = URL.createObjectURL(blob),
+      a = document.createElement('a');
+    a.href = u;
+    a.download = fn;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(u);
+    }, 10000);
+    tt('✓ บันทึกรูป QR แล้ว');
+  } catch (z) {
+    alert('บันทึกรูป QR ไม่สำเร็จ: ' + thErr(z));
+  }
 }
 // แสดงผลการอ่าน QR ใต้กรอบสลิป
 function slQRShow() {
@@ -3290,8 +3244,7 @@ async function si(id) {
   }
 }
 
-/* 16_profile_documents.js — โปรไฟล์/รูป, เอกสารใบแจ้งหนี้-ใบเสร็จ, สัญญา, ส่งออก CSV
-   (แยกมาจาก script.js บรรทัด 1153-1210; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 17_profile_documents.js — โปรไฟล์/รูป, เอกสารใบแจ้งหนี้-ใบเสร็จ, สัญญา, ส่งออก CSV */
 pg.prof = () => {
   const ad = U.role != 'tenant';
   return `<h2>โปรไฟล์ของฉัน</h2><p class="mu">ดูและแก้ไขข้อมูลส่วนตัว</p><div class="pf" style="margin-top:14px"><div class="cd" style="text-align:center;display:grid;gap:10px;justify-items:center;align-content:start">${av(U, 120)}<h3>${e(U.name)}</h3><span class="pl ${ad ? 'p' : 'g'}">${U.role == 'owner' ? 'เจ้าของกิจการ' : ad ? 'ผู้ดูแลระบบ' : 'ผู้เช่า'}</span>${ad ? '' : `<p class="mu" style="margin:0">${U.room ? 'ห้อง ' + U.room : 'รอผู้ดูแลจัดห้อง'}<br>เงินแรกเข้า ฿${fm(udep(U))}</p>`}<input type="file" id="pf" accept="image/jpeg,image/png,image/webp" hidden onchange="pa(this)"><div><button class="b" onclick="$('#pf').click()">เปลี่ยนรูปโปรไฟล์</button>${U.av ? ` <button class="b b2" onclick="pr()">ลบรูป</button>` : ''}</div><small class="mu">JPG / PNG / WebP · ไม่เกิน 5MB · ครอปรูปได้ก่อนบันทึก</small></div>
@@ -3641,8 +3594,7 @@ document.addEventListener('mouseout', ev => {
   if (!ev.relatedTarget) cwh({ target: document.body });
 });
 
-/* 17_help_news_contacts.js — ช่วยเหลือ/ข่าวสาร/ติดต่อ, LINE, มอบหมายห้อง (ส่วนเสริม)
-   (แยกมาจาก script.js บรรทัด 1211-1248; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 18_help_news_contacts.js — ช่วยเหลือ/ข่าวสาร/ติดต่อ, LINE, มอบหมายห้อง (ส่วนเสริม) */
 let LQ = '',
   TKI = [];
 const okImg = f => /^image\/(jpeg|png|webp)$/.test(f.type) && f.size <= 5 * 1024 * 1024,
@@ -3822,19 +3774,43 @@ function nd(id) {
     R();
   });
 }
-const NVA = [
-  ['dash', 'แดชบอร์ด', '▦'],
-  ['rooms', 'ห้องพัก', '⌂'],
-  ['ten', 'ผู้เช่า', PI],
-  ['con', 'สัญญาเช่า', '▥'],
-  ['met', 'มิเตอร์ & ออกบิล', '◔'],
-  ['pay', 'รับชำระเงิน', '▤'],
-  ['rep', 'รายงาน', '☰'],
-  ['set', 'ตั้งค่า', '⚙'],
-  ['help', 'ช่วยเหลือ', '◍'],
-  ['news', 'ข่าวสาร', '▣'],
-  ['prof', 'โปรไฟล์', '◉'],
-];
+const UN = () => D.users.filter(u => u.role == 'tenant' && !u.room && !u.out);
+const contactsOf = () => {
+  const L =
+    D.contacts && D.contacts.length
+      ? D.contacts
+      : D.users
+          .filter(u => u.role == 'admin' || u.role == 'owner')
+          .map(u => ({ role: u.role, name: u.name, phone: u.tel }));
+  const f = x => L.find(y => y.role == x) || {};
+  return { owner: f('owner'), admin: f('admin') };
+};
+function contactCard() {
+  const C = contactsOf(),
+    rows =
+      U.role == 'tenant'
+        ? [
+            ['เจ้าของกิจการ', C.owner],
+            ['ผู้ดูแลระบบ', C.admin],
+          ]
+        : [['ผู้ดูแลระบบ', C.admin]];
+  return `<h3 style="margin:28px 0 12px">เบอร์โทรติดต่อ</h3><div class="cd">${rows.map((x, i) => `<div class="bd" style="padding:10px 0;align-items:center;${i ? 'border-top:1px solid var(--ln)' : ''}"><span><b>${i + 1}. ${x[0]}</b><br><small class="mu">${e(x[1].name || '')}</small></span>${x[1].phone ? `<a class="b sm" style="text-decoration:none" href="tel:${e(x[1].phone)}">โทร ${e(x[1].phone)}</a>` : '<small class="mu">ยังไม่ได้ตั้งค่าเบอร์โทร</small>'}</div>`).join('')}</div>`;
+}
+function tkrp(id) {
+  const t = D.tk.find(x => x.id == id),
+    v = $('#rp_' + id).value.trim();
+  if (!v) return alert('พิมพ์ข้อความตอบกลับ');
+  t.reply = v;
+  t.rby = U.name;
+  t.rt = Date.now();
+  if (t.s == 'open') t.s = 'prog';
+  lg('ตอบคำขอ ' + t.title);
+  save();
+  R();
+  tt('✓ ส่งคำตอบแล้ว');
+}
+
+/* 19_contract_files.js — ไฟล์สัญญาเช่า PDF: แสดงปุ่ม อัปโหลด ดู และลบ (เก็บแยกต่อสัญญาของผู้เช่าแต่ละคน) */
 // ไฟล์สัญญาเช่า PDF: เก็บแยกต่อสัญญา (ผู้เช่าแต่ละคน) ไม่เขียนทับสัญญาของผู้เช่าคนก่อน
 let CPU = 0;
 const pdfc = (u, ad) => {
@@ -3894,44 +3870,22 @@ function cpv(id) {
   );
   $('#mc').style.maxWidth = '860px';
 }
-const UN = () => D.users.filter(u => u.role == 'tenant' && !u.room && !u.out);
-const contactsOf = () => {
-  const L =
-    D.contacts && D.contacts.length
-      ? D.contacts
-      : D.users
-          .filter(u => u.role == 'admin' || u.role == 'owner')
-          .map(u => ({ role: u.role, name: u.name, phone: u.tel }));
-  const f = x => L.find(y => y.role == x) || {};
-  return { owner: f('owner'), admin: f('admin') };
-};
-function contactCard() {
-  const C = contactsOf(),
-    rows =
-      U.role == 'tenant'
-        ? [
-            ['เจ้าของกิจการ', C.owner],
-            ['ผู้ดูแลระบบ', C.admin],
-          ]
-        : [['ผู้ดูแลระบบ', C.admin]];
-  return `<h3 style="margin:28px 0 12px">เบอร์โทรติดต่อ</h3><div class="cd">${rows.map((x, i) => `<div class="bd" style="padding:10px 0;align-items:center;${i ? 'border-top:1px solid var(--ln)' : ''}"><span><b>${i + 1}. ${x[0]}</b><br><small class="mu">${e(x[1].name || '')}</small></span>${x[1].phone ? `<a class="b sm" style="text-decoration:none" href="tel:${e(x[1].phone)}">โทร ${e(x[1].phone)}</a>` : '<small class="mu">ยังไม่ได้ตั้งค่าเบอร์โทร</small>'}</div>`).join('')}</div>`;
-}
-function tkrp(id) {
-  const t = D.tk.find(x => x.id == id),
-    v = $('#rp_' + id).value.trim();
-  if (!v) return alert('พิมพ์ข้อความตอบกลับ');
-  t.reply = v;
-  t.rby = U.name;
-  t.rt = Date.now();
-  if (t.s == 'open') t.s = 'prog';
-  lg('ตอบคำขอ ' + t.title);
-  save();
-  R();
-  tt('✓ ส่งคำตอบแล้ว');
-}
 
-/* 18_shell_render_v2_helpers.js — โครงหน้า R(), ชุดไอคอน SVG, สลับธีม/เมนู, skeleton
-   (แยกมาจาก script.js บรรทัด 1249-1292; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 20_shell_render_icons_theme.js — โครงหน้า R(), ชุดไอคอน SVG, สลับธีม/เมนู, skeleton */
+// รายการเมนูของผู้ดูแลระบบ: [หน้า, ชื่อเมนู, ไอคอนสำรอง]
+const NVA = [
+  ['dash', 'แดชบอร์ด', '▦'],
+  ['rooms', 'ห้องพัก', '⌂'],
+  ['ten', 'ผู้เช่า', PI],
+  ['con', 'สัญญาเช่า', '▥'],
+  ['met', 'มิเตอร์ & ออกบิล', '◔'],
+  ['pay', 'รับชำระเงิน', '▤'],
+  ['rep', 'รายงาน', '☰'],
+  ['set', 'ตั้งค่า', '⚙'],
+  ['help', 'ช่วยเหลือ', '◍'],
+  ['news', 'ข่าวสาร', '▣'],
+  ['prof', 'โปรไฟล์', '◉'],
+];
 // ---- shell ----
 function R() {
   const o = document.querySelector('.sb'),
@@ -4187,8 +4141,7 @@ function R0() {
   a.innerHTML = `<div class="app"><div class="sb np"><div class="logo" style="margin-bottom:14px"><img class="lgi" src="${LG}" alt=""><div>T&T MANSION<br><small class="ac">PAYMENT SYSTEM</small></div></div>${nv.map(n => `<div class="nv ${P == n[0] ? 'on' : ''}" onclick="go('${n[0]}')" data-tip="${T2(n[1])}"><i>${IC[n[0]] || n[2]}</i><span>${n[1]}</span></div>`).join('')}<button class="sbt np" type="button" onclick="toggleSb()" data-tip="${T2('ย่อ/ขยายเมนู')}">${IC.chev}<span>ย่อเมนู</span></button></div><div class="mn${ow ? ' ro' : ''}" data-pg="${P}"><div class="top np">${ad ? `<input type="search" enterkeyhint="search" placeholder="ค้นหาห้อง ผู้เช่า หรือเลขที่บิล (กด Enter)" value="${e(Q)}" onkeydown="if(event.key=='Enter'){Q=this.value;F='all';go('pay')}">` : '<span style="flex:1"></span>'}<span class="me" onclick="go('prof')" data-tip="${T2('โปรไฟล์ของฉัน')}">${av(U, 36)}<b>${e(U.name)}</b></span>${THB()}<span class="seg"><span class="${LANG == 'th' ? 'on' : ''}" onclick="setPf('lang','th')">TH</span><span class="${LANG == 'en' ? 'on' : ''}" onclick="setPf('lang','en')">EN</span></span><button class="b b2 sm lo" onclick="askOut()" data-tip="${T2('ออกจากระบบ')}">${IC.out}<span class="lbl">ออกจากระบบ</span></button></div>${pg[P]()}<p class="mu np appv">เวอร์ชันระบบ ${APP_V}</p></div></div>`;
 }
 
-/* 19_supabase_boot.js — Supabase: เริ่มต้น เข้าสู่ระบบ รีเซ็ต
-   (แยกมาจาก script.js บรรทัด 1293-1320; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 21_supabase_boot.js — Supabase: เริ่มต้น เข้าสู่ระบบ รีเซ็ต */
 // ===================== Supabase mode (ใช้เมื่อกรอก URL + anon key ที่ด้านบนไฟล์) =====================
 const SBX = {
     cl: null,
@@ -4308,7 +4261,7 @@ async function sbExpired() {
 }
 async function sbBoot() {
   await sbInit();
-  // ไม่ได้ใช้งานเกินเวลาที่กำหนดตั้งแต่ครั้งก่อน: ออกจากระบบก่อนเปิดหน้า (32_idle_timeout.js)
+  // ไม่ได้ใช้งานเกินเวลาที่กำหนดตั้งแต่ครั้งก่อน: ออกจากระบบก่อนเปิดหน้า (36_idle_timeout.js)
   if (typeof idleBoot == 'function') await idleBoot();
   pubLoad(true);
   pubInfoLoad();
@@ -4354,8 +4307,7 @@ function sbReset() {
   SBX.rtok = undefined;
 }
 
-/* 20_supabase_load_rows.js — Supabase: โหลดข้อมูลมาเป็นโครงสร้างหน้าเว็บ + แปลงเป็นแถวตาราง
-   (แยกมาจาก script.js บรรทัด 1321-1389; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 22_supabase_load_rows.js — Supabase: โหลดข้อมูลมาเป็นโครงสร้างหน้าเว็บ + แปลงเป็นแถวตาราง */
 // ---------- โหลดข้อมูลจากฐานข้อมูลมาเป็นโครงสร้างที่หน้าเว็บใช้ (RLS กรองให้ตามบทบาท) ----------
 async function sbLoad() {
   const c = SBX.cl;
@@ -4780,8 +4732,7 @@ function sbRows() {
   return o;
 }
 
-/* 21_supabase_save_audit.js — Supabase: บันทึกกลับ (insert/update) และ audit log
-   (แยกมาจาก script.js บรรทัด 1390-1416; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 23_supabase_save_audit.js — Supabase: บันทึกกลับ (insert/update) และ audit log */
 // ---------- บันทึกกลับ: เทียบกับสถานะล่าสุดที่โหลดมา แล้ว insert/update/ลบ เฉพาะส่วนที่เปลี่ยน ----------
 // บันทึกไม่สำเร็จ: แจ้งเป็นกล่องข้อความ (toast หายเร็ว คนอาจไม่ทันเห็น)
 // แล้วโหลดข้อมูลจริงจากฐานข้อมูลกลับมา หน้าจอจะได้ไม่แสดงสิ่งที่ยังไม่ได้บันทึก
@@ -4908,8 +4859,7 @@ function sbAudit(a) {
       .then(() => {});
 }
 
-/* 22_supabase_realtime_hooks.js — Supabase: เรียลไทม์ + เชื่อมการทำงานเมื่อใช้ฐานข้อมูลจริง
-   (แยกมาจาก script.js บรรทัด 1417-1524; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 24_supabase_realtime_hooks.js — Supabase: เรียลไทม์ + เชื่อมการทำงานเมื่อใช้ฐานข้อมูลจริง */
 // ---------- เรียลไทม์ ----------
 function sbRT() {
   if (SBX.ch || !SBX.cl) return;
@@ -5118,21 +5068,6 @@ if (SBON) {
       if (m) m.disabled = true;
     };
   }
-  // แก้ไขผู้เช่า: ใช้ขั้นตอนเดียวกับโหมดปกติ (ย้ายออก/ย้ายห้อง/จัดห้อง ต้องจดเลขมิเตอร์และออกบิลสุดท้าย)
-  // เดิมโหมดฐานข้อมูลจริงตั้งย้ายออกตรงๆ ไม่ผ่านหน้าจดมิเตอร์ ไม่ออกบิลสุดท้าย
-  ss = function () {
-    const er = ssCheck();
-    if (er) return alert(er);
-    const s = D.set;
-    ['rent', 'rate', 'dep', 'due', 'max'].forEach(k => (s[k] = +$('#s_' + k).value || 0));
-    ['pp', 'tax', 'name', 'payee', 'tel', 'addr', 'url'].forEach(
-      k => (s[k] = $('#s_' + k).value.trim())
-    );
-    lg('แก้ไขการตั้งค่า');
-    save();
-    tt('✓ บันทึกแล้ว');
-  R(); // แสดงค่าที่บันทึกแล้ว (ช่องไม่ถือว่ายังแก้ค้าง)
-  };
   sub = async function (id) {
     // กันกดส่งซ้ำระหว่างกำลังอัปโหลด (เดิมได้ไฟล์สลิปซ้ำค้างในที่เก็บ)
     if (sub.busy) return;
@@ -5347,8 +5282,7 @@ try {
 } catch (x) {}
 if (SBON) sbBoot().catch(x => alert('เชื่อมต่อระบบไม่สำเร็จ: ' + thErr(x)));
 
-/* 23_ui_polish_effects.js — เอฟเฟกต์เสริม (UI polish) ไม่แตะลอจิกเดิม
-   (แยกมาจาก script.js บรรทัด 1525-1579; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 25_page_enter_effects.js — เอฟเฟกต์เสริม (UI polish) ไม่แตะลอจิกเดิม */
 /* ===== UI POLISH LAYER (เอฟเฟกต์เสริม) — ไม่แตะลอจิกเดิม ถ้าส่วนนี้ขัดข้อง หน้าเว็บยังทำงานตามเดิม ===== */
 (function () {
   try {
@@ -5531,8 +5465,7 @@ if (SBON) sbBoot().catch(x => alert('เชื่อมต่อระบบไ�
   }
 })();
 
-/* 24_v2_runtime.js — V2 runtime เอฟเฟกต์เสริมฝั่งหน้าเว็บ
-   (แยกมาจาก script.js บรรทัด 1580-1625; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 26_scroll_form_effects.js — V2 runtime เอฟเฟกต์เสริมฝั่งหน้าเว็บ */
 /* ===== V2 runtime (เอฟเฟกต์เสริมฝั่งหน้าเว็บ) — ห่อ try/catch ถ้าขัดข้องหน้าเว็บยังทำงานตามเดิม ===== */
 (function () {
   try {
@@ -5832,7 +5765,6 @@ if (SBON) sbBoot().catch(x => alert('เชื่อมต่อระบบไ�
         mn.appendChild(scr);
         box.scrollTop = 0;
         const pvd = box.querySelector('.pvd'),
-          f = pvd.getBoundingClientRect().height / Math.max(1, pvd.offsetHeight) || 0.85, // ภาพย่อด้วย zoom
           z = parseFloat(getComputedStyle(pvd).zoom) || 1,
           seen = box.clientHeight / z - scr.offsetTop, // ความสูงที่มองเห็นของเนื้อหา (หน่วยในภาพ)
           d = Math.max(0, scr.offsetHeight - seen + 24);
@@ -5917,7 +5849,7 @@ if (SBON) sbBoot().catch(x => alert('เชื่อมต่อระบบไ�
   }
 })();
 
-/* 25_slip_viewer.js — ดูสลิปโอนเงินที่ผู้เช่าส่งมา (รูปจริงจาก Storage) สำหรับเจ้าของ ผู้ดูแล และผู้เช่า
+/* 27_slip_viewer.js — ดูสลิปโอนเงินที่ผู้เช่าส่งมา (รูปจริงจาก Storage) สำหรับเจ้าของ ผู้ดูแล และผู้เช่า
    - vsl(id): หน้าต่างแสดงรูปสลิป + ยอด วันที่แจ้ง สถานะ และปุ่มไปใบแจ้งหนี้/ใบเสร็จ
    - slipSrc(i): คืน URL ของรูปสลิป (โหมดทดลอง = data URL, โหมด Supabase = signed URL อายุ 1 ชม. เก็บแคชไว้)
    - fillSlips(): ใส่รูปย่อสลิปในตาราง (img.slt[data-sid]) แบบขอ URL ทีเดียวทั้งชุด
@@ -6067,7 +5999,7 @@ new MutationObserver(() => {
   if (document.querySelector('img.slt[data-sid]:not([src])')) fillSlips();
 }).observe(document.getElementById('app'), { childList: true, subtree: true });
 
-/* 26_add_tenant.js — ผู้ดูแลเพิ่มผู้เช่า: สร้างบัญชี (อีเมล + รหัสผ่านเริ่มต้น) + เลือกห้อง + เปิดสัญญาเช่า ในหน้าต่างเดียว
+/* 28_add_tenant.js — ผู้ดูแลเพิ่มผู้เช่า: สร้างบัญชี (อีเมล + รหัสผ่านเริ่มต้น) + เลือกห้อง + เปิดสัญญาเช่า ในหน้าต่างเดียว
    และแจ้งเตือนผู้เช่าให้เปลี่ยนรหัสผ่านหลังเข้าสู่ระบบครั้งแรก (จนกว่าจะเปลี่ยนในหน้าโปรไฟล์)
    - โหมด Supabase: เรียก Edge Function "create-tenant" (ตรวจสิทธิ์แอดมิน สร้างบัญชี เปิดสัญญาในขั้นตอนเดียว)
    - โหมดทดลอง: บันทึกลงเบราว์เซอร์เหมือนเดิม
@@ -6253,6 +6185,8 @@ function at0() {
   atf(f[0].n);
 }
 
+/* 29_password_reminder.js — แจ้งเตือนผู้เช่าที่ยังใช้รหัสผ่านเริ่มต้นจากผู้ดูแล ให้เปลี่ยนรหัสผ่าน
+   (ตรวจทุกครั้งที่เข้าสู่ระบบ · แสดงแถบแจ้งเตือนบนทุกหน้าจนกว่าจะเปลี่ยน) */
 // ---------- แจ้งเตือนให้เปลี่ยนรหัสผ่าน (ผู้เช่าที่ใช้รหัสผ่านเริ่มต้นจากแอดมิน) ----------
 var PWN = false,
   PWN_SHOWN = false,
@@ -6364,7 +6298,7 @@ if (!SBON && typeof pc == 'function') {
   };
 }
 
-/* 28_move_in_out.js — จดเลขมิเตอร์ตอนย้ายเข้า/ย้ายออก (ผู้ดูแล)
+/* 30_move_in_out.js — จดเลขมิเตอร์ตอนย้ายเข้า/ย้ายออก (ผู้ดูแล)
    - ย้ายเข้า: ทุกเส้นทาง (เพิ่มผู้เช่าใหม่ / จัดผู้เช่าเข้าห้อง / ย้ายห้อง) ต้องกรอกเลขมิเตอร์ตอนเข้าพัก
      บิลแรกของสัญญาจะคิดค่าไฟจากเลขนี้ (ไม่รวมไฟของผู้เช่าคนก่อน/ช่วงห้องว่าง)
    - ย้ายออก: กรอกเลขมิเตอร์ตอนย้ายออก → ออกบิลสุดท้าย (ค่าไฟอย่างเดียว) ให้ชำระเงินสด/QR ได้ตามปกติ
@@ -6564,7 +6498,7 @@ function mvrGo() {
   tt('✓ ย้ายห้อง ' + from + ' → ' + to + ' แล้ว' + (f ? ' · ออกบิลสุดท้าย ฿' + fm(f.el) : ''));
 }
 
-/* 29_line.js — แจ้งเตือนทาง LINE: การ์ดเชื่อมบัญชีในหน้าโปรไฟล์ + หน้าติดตามหนี้ค้าง
+/* 31_line.js — แจ้งเตือนทาง LINE: การ์ดเชื่อมบัญชีในหน้าโปรไฟล์ + หน้าติดตามหนี้ค้าง
    ข้อมูลจากฐานข้อมูล: line_links (สถานะการเชื่อม), notify_log (การเตือนล่าสุด)
    RPC: line_link_code(), line_unlink(), line_remind(p_invoice), line_remind_overdue() */
 const LN = { lk: {}, nl: {}, code: null, exp: 0, tm: null };
@@ -6717,7 +6651,7 @@ async function lnAfter() {
 // เมนู: ผู้ดูแลระบบต่อจาก "รับชำระเงิน" · เจ้าของกิจการต่อจาก "สัญญาเช่า"
 NVA.splice(NVA.findIndex(n => n[0] == 'pay') + 1, 0, ['debt', 'ติดตามหนี้ค้าง', '⚑']);
 
-/* 27_ux_polish.js — ปรับความลื่นและใช้งานง่าย (ไม่เปลี่ยนการทำงานของระบบ)
+/* 32_ux_polish.js — ปรับความลื่นและใช้งานง่าย (ไม่เปลี่ยนการทำงานของระบบ)
    1) เปลี่ยนหน้าแล้วเลื่อนขึ้นบนสุด + เฟดเข้าหน้าใหม่ (เฉพาะตอนเปลี่ยนหน้า ไม่ใช่ตอนข้อมูลอัปเดต)
    2) (เลิกใช้) เมนูล่างบนมือถือไม่เลื่อนเองเมื่อกด — อยู่ตำแหน่งเดิม
    3) กด Esc เพื่อปิดหน้าต่างป๊อปอัป
@@ -6888,7 +6822,7 @@ NVA.splice(NVA.findIndex(n => n[0] == 'pay') + 1, 0, ['debt', 'ติดตา�
   afterRender();
 })();
 
-/* จำตำแหน่งที่กดล่าสุด ให้การสลับธีมขยายเป็นวงกลมออกจากปุ่มที่กด (ดู 25_premium.css หมวด 30) */
+/* จำตำแหน่งที่กดล่าสุด ให้การสลับธีมขยายเป็นวงกลมออกจากปุ่มที่กด (ดู 26_premium_pages_backgrounds.css หมวด 30) */
 (function () {
   const r = document.documentElement;
   document.addEventListener(
@@ -6905,7 +6839,7 @@ NVA.splice(NVA.findIndex(n => n[0] == 'pay') + 1, 0, ['debt', 'ติดตา�
   );
 })();
 
-/* การแจ้งเตือน: เพิ่มไอคอน + ประเภท (สำเร็จ/ผิดพลาด/เตือน/ข้อมูล) ให้ toast และกล่องข้อความ (ดู 25_premium.css หมวด 39)
+/* การแจ้งเตือน: เพิ่มไอคอน + ประเภท (สำเร็จ/ผิดพลาด/เตือน/ข้อมูล) ให้ toast และกล่องข้อความ (ดู 27_premium_themes.css หมวด 39)
    ไม่เปลี่ยนข้อความหรือการทำงานเดิม แค่ตกแต่ง */
 (function () {
   const ICO = {
@@ -6972,7 +6906,7 @@ NVA.splice(NVA.findIndex(n => n[0] == 'pay') + 1, 0, ['debt', 'ติดตา�
   }
 })();
 
-/* เปลี่ยนภาษา: เลื่อนตัวเลือกในแคปซูลไปก่อน แล้วค่อยเปลี่ยนภาษา (หน้าเว็บวาดใหม่) — ดู 25_premium.css หมวด 40 */
+/* เปลี่ยนภาษา: เลื่อนตัวเลือกในแคปซูลไปก่อน แล้วค่อยเปลี่ยนภาษา (หน้าเว็บวาดใหม่) — ดู 27_premium_themes.css หมวด 40 */
 (function () {
   if (typeof setPf !== 'function') return;
   const orig = setPf;
@@ -6988,7 +6922,7 @@ NVA.splice(NVA.findIndex(n => n[0] == 'pay') + 1, 0, ['debt', 'ติดตา�
   };
 })();
 
-/* 30_refine_motion.js — ความลื่นตอนใช้งาน (ไม่เปลี่ยนการทำงาน)
+/* 33_count_up_motion.js — ความลื่นตอนใช้งาน (ไม่เปลี่ยนการทำงาน)
    · ตัวเลขสรุปในหน้า (.k / .big) นับขึ้นสั้น ๆ เฉพาะตอนเปิดหน้าใหม่ ไม่เล่นซ้ำตอนข้อมูลอัปเดต
    ผู้ใช้ที่ตั้งค่าลดการเคลื่อนไหวในเครื่อง จะไม่เห็นภาพเคลื่อนไหว */
 (() => {
@@ -7042,7 +6976,7 @@ NVA.splice(NVA.findIndex(n => n[0] == 'pay') + 1, 0, ['debt', 'ติดตา�
   };
 })();
 
-/* 31_overlay_scrollbar.js — แถบเลื่อนหน้าแบบลอย (คอม/โน้ตบุ๊ก)
+/* 34_overlay_scrollbar.js — แถบเลื่อนหน้าแบบลอย (คอม/โน้ตบุ๊ก)
    ซ่อนแถบเลื่อนของเบราว์เซอร์ที่กินพื้นที่ขอบขวา แล้วใช้ตัวจับเรียวมนลอยทับรูปพื้นหลังแทน (พื้นโปร่งใส)
    ลากได้ · คลิกที่ร่องเพื่อเลื่อนไปตำแหน่งนั้น · ซ่อนเองเมื่อไม่ได้เลื่อน
    มือถือ/แท็บเล็ต (จอสัมผัส) ใช้แถบเลื่อนของเครื่องตามเดิม */
@@ -7119,7 +7053,7 @@ NVA.splice(NVA.findIndex(n => n[0] == 'pay') + 1, 0, ['debt', 'ติดตา�
   } catch (x) {}
 })();
 
-/* 31_preview_mode.js — โหมดตัวอย่างระบบ (?preview)
+/* 35_preview_mode.js — โหมดตัวอย่างระบบ (?preview)
    ให้คนทั่วไป เช่น อาจารย์ ดูหน้าตาภายในระบบได้โดยไม่ต้องมีบัญชี
    - ทำงานแบบออฟไลน์ในแท็บนี้เท่านั้น (sessionStorage) ไม่ต่อฐานข้อมูลจริง ไม่ส่ง LINE
    - ข้อมูลทั้งหมดเป็นข้อมูลสมมติ สร้างใหม่ทุกครั้งที่เปิดโหมดตัวอย่าง
@@ -7483,7 +7417,7 @@ if (window.TTM_PV) {
   R();
 }
 
-/* 32_idle_timeout.js — ออกจากระบบอัตโนมัติเมื่อไม่ได้ใช้งาน
+/* 36_idle_timeout.js — ออกจากระบบอัตโนมัติเมื่อไม่ได้ใช้งาน
    แอดมิน/เจ้าของกิจการ 15 นาที · ผู้เช่า 60 นาที (นับรวมตอนพับจอ สลับแอป ปิดแท็บ)
    · ใช้งานอยู่ (แตะ คลิก พิมพ์ เลื่อน) นับเวลาใหม่ทุกครั้ง · หลายแท็บใช้เวลาร่วมกัน
    · ก่อนหมดเวลา 1 นาที เตือนให้กด "ใช้งานต่อ"

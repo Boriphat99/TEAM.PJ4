@@ -1,5 +1,4 @@
-/* 01_logo_favicon.js — หัวไฟล์เดิม + โลโก้ (base64) และตั้ง favicon
-   (แยกมาจาก script.js บรรทัด 1-4; โหลดเรียงตามเลขหน้าชื่อไฟล์ใน index.html) */
+/* 01_logo_favicon.js — หัวไฟล์เดิม + โลโก้ (base64) และตั้ง favicon */
 /* T&T Mansion — โค้ดการทำงานทั้งหมด (เชื่อมกับ index.html ด้วย <script src="script.js">)
    ตั้งค่า Supabase: แก้ SB_CFG ด้านล่าง หรือกำหนด window.TTM_SB ในแท็กสคริปต์ก่อนหน้า */
 const LG =

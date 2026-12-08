@@ -86,10 +86,7 @@ td,
 th,
 .pl,
 .amt,
-.tot,
-[class*='amt'],
-.rcn,
-.kp b {
+[class*='amt'] {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }
@@ -139,11 +136,6 @@ button {
 
 /* มือถือ: ช่องกรอก 16px กัน iOS ซูมหน้าจออัตโนมัติเมื่อแตะ และป้ายเมนูล่างอ่านง่ายขึ้น */
 @media (max-width: 734px) {
-  input,
-  select,
-  textarea {
-    font-size: 16px;
-  }
   .nv {
     font-size: 12px;
     line-height: 1.3;
