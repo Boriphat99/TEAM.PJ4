@@ -78,7 +78,7 @@ async function vsl(id) {
   const btns = `<div class="np acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
         <button class="b b2" onclick="vi('${id}')">ใบแจ้งหนี้</button>
         ${i.s == 'paid' ? `<button class="b b2" onclick="rc('${id}')">ใบเสร็จ</button>` : ''}
-        ${U && U.role == 'admin' && i.s == 'pending' && typeof ap == 'function' ? `<button class="b" onclick="cm();ap('${id}')">อนุมัติ</button>` : ''}
+        ${U && U.role == 'admin' && i.s == 'pending' && typeof ap == 'function' ? `<button class="b" onclick="cm();ap('${id}',1)">อนุมัติ</button>` : ''}
         <button class="b" onclick="cm()">ปิด</button></div>`;
   const body = i.slip
     ? `<div class="slv-img"><div class="slv-ld">กำลังโหลดรูปสลิป…</div><img id="slvimg" decoding="async" alt="สลิปโอนเงินห้อง ${e(i.room)}" style="display:none"></div>`
