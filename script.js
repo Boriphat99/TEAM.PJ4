@@ -2914,6 +2914,8 @@ const loadJsQR = () =>
     if (window.jsQR) return ok(window.jsQR);
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+    s.integrity = 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx';
+    s.crossOrigin = 'anonymous';
     s.onload = () => (window.jsQR ? ok(window.jsQR) : no());
     s.onerror = no;
     document.head.appendChild(s);
@@ -4256,6 +4258,9 @@ async function sbInit() {
     if (window.supabase) return ok();
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+    // ตรวจว่าไฟล์จาก CDN ไม่ถูกแก้ไข (Subresource Integrity)
+    s.integrity = 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
+    s.crossOrigin = 'anonymous';
     s.onload = ok;
     s.onerror = () => no(new Error('โหลดไลบรารี supabase-js ไม่สำเร็จ'));
     document.head.appendChild(s);
@@ -6846,6 +6851,8 @@ NVA.splice(NVA.findIndex(n => n[0] == 'pay') + 1, 0, ['debt', 'ติดตา�
     h2c = new Promise((ok, no) => {
       const s = document.createElement('script');
       s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      s.integrity = 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H';
+      s.crossOrigin = 'anonymous';
       s.onload = () => {
         wrapH2C();
         ok();

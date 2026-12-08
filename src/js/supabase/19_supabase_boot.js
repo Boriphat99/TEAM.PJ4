@@ -69,6 +69,9 @@ async function sbInit() {
     if (window.supabase) return ok();
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+    // ตรวจว่าไฟล์จาก CDN ไม่ถูกแก้ไข (Subresource Integrity)
+    s.integrity = 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
+    s.crossOrigin = 'anonymous';
     s.onload = ok;
     s.onerror = () => no(new Error('โหลดไลบรารี supabase-js ไม่สำเร็จ'));
     document.head.appendChild(s);

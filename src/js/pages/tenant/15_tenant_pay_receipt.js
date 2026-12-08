@@ -162,6 +162,8 @@ const loadJsQR = () =>
     if (window.jsQR) return ok(window.jsQR);
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+    s.integrity = 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx';
+    s.crossOrigin = 'anonymous';
     s.onload = () => (window.jsQR ? ok(window.jsQR) : no());
     s.onerror = no;
     document.head.appendChild(s);
