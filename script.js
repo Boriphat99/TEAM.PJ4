@@ -334,6 +334,7 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ข้อมูลจากใบเรียกเก็บเงินและห้องพักทั้งหมด|Data from all invoices and rooms
 ข้อมูลส่วนตัว|Personal information
 ครบกำหนดวันที่|Due on day
+จดมิเตอร์และออกบิลวันที่|Meter reading and invoicing on day
 ครบกำหนด|Due
 ครอปรูปโปรไฟล์|Crop profile photo
 ครอปรูปได้ก่อนบันทึก|crop before saving
@@ -361,7 +362,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ค้นหาห้อง / ผู้เช่า|Search room / tenant
 ค้นหาห้อง ผู้เช่า หรือเลขที่บิล (กด|Search room, tenant or invoice no. (press
 ค้างชำระ|Overdue
-จดมิเตอร์วันที่|Meter reading on day
 จดเลขมิเตอร์ คำนวณหน่วยไฟอัตโนมัติ|Record meter readings; electricity units calculated automatically
 จัดผู้เช่าที่ลงทะเบียนแล้วเข้าห้องนี้|Assign a registered tenant to this room
 จัดการห้อง สถานะ และผู้เช่า|Manage rooms, status and tenants
@@ -728,7 +728,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ออกจากระบบ|Sign out
 ต้องการออกจากระบบใช่หรือไม่?|Do you want to sign out?
 ออกบิลทุกห้อง พร้อมค่าปรับอัตโนมัติ|Issue invoices for every room with automatic late fees
-ออกบิลวันที่|Issue invoices on day
 ออกบิล|Issue invoices
 ออกใบแจ้งหนี้|Issue invoices
 อัตราการเข้าพัก|Occupancy rate
@@ -2203,7 +2202,7 @@ const pg = {
       bn = L
         ? `<div class="note" style="border-color:#f59e0b88">${NI('lock')}รอบ ${mon(PER)} ปิดแล้ว (เกินวันที่ 10 ของเดือนถัดไป) · ดูบิลที่ออกไปแล้วได้อย่างเดียว ไม่สามารถออกบิลย้อนหลัง หรือแก้ไขเลขมิเตอร์/ค่าใช้จ่ายได้</div>`
         : `<div class="note">${NI('ok')}รอบ ${mon(PER)} เปิดอยู่ · ออกบิลและแก้ไขได้ถึงวันที่ 10 ของ${mon(padd(PER, 1))} (23:59 น.)</div>`;
-    return `<h2>มิเตอร์ & ออกบิล</h2><p class="mu">จดมิเตอร์วันที่ 27 · ออกบิลวันที่ 28 · ครบกำหนดวันที่ ${D.set.due} ของเดือนถัดไป · ออกบิลย้อนหลังได้ไม่เกินวันที่ 10 ของเดือนถัดไป</p><div class="cd" style="margin-top:14px"><label>รอบบิล</label><select onchange="PER=this.value;R()">${ps.map(p => `<option value="${p}" ${p == PER ? 'selected' : ''}>${plock(p) ? '🔒 ' : '🟢 '}${mon(p)}${plock(p) ? ' (ปิดรอบ)' : ''}</option>`).join('')}</select>${bn}<div class="sc"><table><tr><th>ห้อง</th><th>ผู้เช่า</th><th>เลขก่อนหน้า</th><th>เลขล่าสุด</th><th>หน่วย</th><th>ค่าไฟ</th><th>ค่าใช้จ่ายเพิ่มเติม</th><th>หมายเหตุ</th><th>รวม (ก่อนค่าปรับ)</th></tr>${oc
+    return `<h2>มิเตอร์ & ออกบิล</h2><p class="mu">จดมิเตอร์และออกบิลวันที่ 27 · ครบกำหนดวันที่ ${D.set.due} ของเดือนถัดไป · ออกบิลย้อนหลังได้ไม่เกินวันที่ 10 ของเดือนถัดไป</p><div class="cd" style="margin-top:14px"><label>รอบบิล</label><select onchange="PER=this.value;R()">${ps.map(p => `<option value="${p}" ${p == PER ? 'selected' : ''}>${plock(p) ? '🔒 ' : '🟢 '}${mon(p)}${plock(p) ? ' (ปิดรอบ)' : ''}</option>`).join('')}</select>${bn}<div class="sc"><table><tr><th>ห้อง</th><th>ผู้เช่า</th><th>เลขก่อนหน้า</th><th>เลขล่าสุด</th><th>หน่วย</th><th>ค่าไฟ</th><th>ค่าใช้จ่ายเพิ่มเติม</th><th>หมายเหตุ</th><th>รวม (ก่อนค่าปรับ)</th></tr>${oc
       .map(r => {
         const x = gi('INV' + PER.replace('-', '') + '-' + r.n);
         return `<tr><td>${r.n}</td><td>${e(tn(r.n))}</td>${x ? `<td>${x.pv} 🔒</td><td>${x.pv + x.u}</td><td>${x.u}</td><td>฿${fm(x.el)}</td><td>${x.x ? '฿' + fm(x.x) : '-'}</td><td>${e(x.xn || '')}</td><td>฿${fm(base(x))} ${x.s == 'unpaid' && !L ? `<button class="b b2 sm" onclick="eb('${x.id}')">แก้ไขบิล</button>` : L ? '🔒' : '✓'}</td>` : L ? `<td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td class="mu">ไม่ได้ออกบิลรอบนี้</td>` : `<td>${pvOf(r)} 🔒</td><td><input id="m${r.n}" type="number" style="width:110px;margin:0" oninput="lv(${r.n})"></td><td id="u${r.n}">-</td><td id="a${r.n}">-</td><td><input id="x${r.n}" type="number" placeholder="0" style="width:100px;margin:0" oninput="lv(${r.n})"></td><td><input id="xn${r.n}" placeholder="เช่น ค่าซ่อม" style="width:140px;margin:0"></td><td id="t${r.n}">-</td>`}</tr>`;
@@ -7223,12 +7222,12 @@ function pvSeed() {
         rent: D.set.rent,
         fine: 0,
         s,
-        iss: new Date(...per.split('-').map((v, j) => (j ? +v - 1 : +v)), 28).getTime(),
+        iss: new Date(...per.split('-').map((v, j) => (j ? +v - 1 : +v)), 27).getTime(),
       };
       if (s == 'paid' || s == 'pending') {
         const cash = (room == 105 || room == 301) && k != 1;
         i.mt = cash ? 'cash' : 'qr';
-        i.sub = i.iss + (3 + (room % 5)) * DAY;
+        i.sub = i.iss + (4 + (room % 5)) * DAY; // ออกบิลวันที่ 27 จึงบวกเพิ่ม 1 วัน ให้วันแจ้งชำระของข้อมูลตัวอย่างเท่าเดิม
         if (!cash) {
           i.slip = mkSlip('DEMO' + per.replace('-', '') + room, fm(tot(i)));
           i.sref = 'DEMO' + per.replace('-', '') + room;

@@ -168,12 +168,12 @@ function pvSeed() {
         rent: D.set.rent,
         fine: 0,
         s,
-        iss: new Date(...per.split('-').map((v, j) => (j ? +v - 1 : +v)), 28).getTime(),
+        iss: new Date(...per.split('-').map((v, j) => (j ? +v - 1 : +v)), 27).getTime(),
       };
       if (s == 'paid' || s == 'pending') {
         const cash = (room == 105 || room == 301) && k != 1;
         i.mt = cash ? 'cash' : 'qr';
-        i.sub = i.iss + (3 + (room % 5)) * DAY;
+        i.sub = i.iss + (4 + (room % 5)) * DAY; // ออกบิลวันที่ 27 จึงบวกเพิ่ม 1 วัน ให้วันแจ้งชำระของข้อมูลตัวอย่างเท่าเดิม
         if (!cash) {
           i.slip = mkSlip('DEMO' + per.replace('-', '') + room, fm(tot(i)));
           i.sref = 'DEMO' + per.replace('-', '') + room;

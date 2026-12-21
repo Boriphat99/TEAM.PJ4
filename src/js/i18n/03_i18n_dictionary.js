@@ -303,6 +303,7 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ข้อมูลจากใบเรียกเก็บเงินและห้องพักทั้งหมด|Data from all invoices and rooms
 ข้อมูลส่วนตัว|Personal information
 ครบกำหนดวันที่|Due on day
+จดมิเตอร์และออกบิลวันที่|Meter reading and invoicing on day
 ครบกำหนด|Due
 ครอปรูปโปรไฟล์|Crop profile photo
 ครอปรูปได้ก่อนบันทึก|crop before saving
@@ -330,7 +331,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ค้นหาห้อง / ผู้เช่า|Search room / tenant
 ค้นหาห้อง ผู้เช่า หรือเลขที่บิล (กด|Search room, tenant or invoice no. (press
 ค้างชำระ|Overdue
-จดมิเตอร์วันที่|Meter reading on day
 จดเลขมิเตอร์ คำนวณหน่วยไฟอัตโนมัติ|Record meter readings; electricity units calculated automatically
 จัดผู้เช่าที่ลงทะเบียนแล้วเข้าห้องนี้|Assign a registered tenant to this room
 จัดการห้อง สถานะ และผู้เช่า|Manage rooms, status and tenants
@@ -697,7 +697,6 @@ Bot basic ID ของบอทแจ้งเตือน (ดูได้ใ�
 ออกจากระบบ|Sign out
 ต้องการออกจากระบบใช่หรือไม่?|Do you want to sign out?
 ออกบิลทุกห้อง พร้อมค่าปรับอัตโนมัติ|Issue invoices for every room with automatic late fees
-ออกบิลวันที่|Issue invoices on day
 ออกบิล|Issue invoices
 ออกใบแจ้งหนี้|Issue invoices
 อัตราการเข้าพัก|Occupancy rate
